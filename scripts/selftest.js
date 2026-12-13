@@ -1,0 +1,86 @@
+#!/usr/bin/env node
+"use strict";
+
+/**
+ * Self-test: exercises the pool/feed/tone logic with fake data, no network.
+ * Run: node scripts/selftest.js
+ */
+
+const assert = require("assert");
+const pool = require("../lib/pool");
+const tone = require("../lib/tone");
+
+let checks = 0;
+function ok(label, condition) {
+	checks++;
+	assert.ok(condition, label);
+	console.log("  ok  " + label);
+}
+
+const fake = [
+	{ text: "Apollo 11 landed on the Moon.", year: 1969, source: "https://en.wikipedia.org/wiki/Apollo_11", title: "Apollo 11", month: 7, day: 20 },
+	{ text: "Apollo 11 landed on the Moon.", year: 1969, source: "https://en.wikipedia.org/wiki/Apollo_11", title: "Apollo 11" }, // dupe
+	{ text: "A battle killed thousands of soldiers.", year: 1916, source: "https://en.wikipedia.org/wiki/Verdun", title: "Verdun" },
+	{ text: "The Trevi Fountain was inaugurated.", year: 1762, source: "https://en.wikipedia.org/wiki/Trevi_Fountain", title: "Trevi Fountain" },
+	{ text: "", year: 2000, source: "https://example.org" }, // no text
+	{ text: "No source here.", year: 2001 }, // no source
+];
+
+console.log("pool.clean");
+const cleaned = pool.clean(fake);
+ok("drops duplicates, empty text and sourceless entries", cleaned.length === 3);
+ok("keeps the sourced Apollo fact", cleaned[0].text.startsWith("Apollo 11"));
+
+console.log("tone.applyTone");
+const family = tone.applyTone(cleaned, { tone: "family" });
+ok("removes the battle fact for family tone", family.length === 2 && !family.some((f) => /battle/.test(f.text)));
+ok("keeps everything with tone 'all'", tone.applyTone(cleaned, { tone: "all" }).length === 3);
+ok(
+	"honours extra blocked words",
+	tone.applyTone([{ text: "About the Trevi Fountain", source: "x" }], { extraWords: ["trevi"] }).length === 0
+);
+
+console.log("pool.filterFacts");
+ok("maxLength filters long facts", pool.filterFacts(cleaned, { maxLength: 20 }).length === 0);
+ok(
+	"todayOnly keeps today's facts only",
+	pool.filterFacts(cleaned, { todayOnly: true, month: 7, day: 20 }).length === 1
+);
+ok(
+	"todayOnly falls back to the full set when nothing matches today",
+	pool.filterFacts(cleaned, { todayOnly: true, month: 1, day: 1 }).length === 3
+);
+
+console.log("pool.composePool");
+const live = [fake[0]];
+const hybrid = pool.composePool({ source: "hybrid", curated: cleaned.slice(1), live, batchSize: 2 });
+ok("hybrid keeps today's live fact", hybrid.some((f) => f.text.startsWith("Apollo 11")));
+ok("hybrid fills up to batchSize", hybrid.length === 2);
+ok("cached ignores live facts", pool.composePool({ source: "cached", curated: cleaned, live, batchSize: 10 }).length === 3);
+ok(
+	"onthisday falls back to curated when the feed is empty",
+	pool.composePool({ source: "onthisday", curated: cleaned, live: [], batchSize: 10 }).length === 3
+);
+
+console.log("pool.sample");
+let seed = 42;
+const rng = () => {
+	seed = (seed * 1103515245 + 12345) % 2147483648;
+	return seed / 2147483648;
+};
+const many = Array.from({ length: 500 }, (_, i) => ({ text: "fact " + i, source: "s" }));
+const picked = pool.sample(many, 25, rng);
+ok("sample returns batchSize items", picked.length === 25);
+ok("sample returns distinct items", new Set(picked.map((f) => f.text)).size === 25);
+
+console.log("pool.formatFact / sourceLabel");
+ok("formats the year prefix", pool.formatFact(fake[0]) === "1969 — Apollo 11 landed on the Moon.");
+ok("labels the source", pool.sourceLabel(fake[0]) === "Wikipedia · Apollo 11");
+
+console.log("pool.loadCurated");
+const dataset = pool.loadCurated("en");
+ok("bundled dataset loads", dataset.facts.length > 1000);
+ok("every bundled fact has a wikipedia source", dataset.facts.every((f) => /^https:\/\/[a-z.]+wikipedia\.org\/wiki\//.test(f.source)));
+ok("every bundled fact has a year", dataset.facts.every((f) => typeof f.year === "number"));
+
+console.log(`\n${checks} checks passed`);

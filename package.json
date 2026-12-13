@@ -1,0 +1,29 @@
+{
+  "name": "mmm-sourcedfacts",
+  "version": "0.1.0",
+  "description": "MagicMirror² module that shows facts which actually come from somewhere: every fact carries its Wikipedia source.",
+  "main": "MMM-SourcedFacts.js",
+  "scripts": {
+    "harvest": "node scripts/harvest.js",
+    "reclean": "node scripts/reclean.js",
+    "validate": "node scripts/validate.js",
+    "livecheck": "node scripts/livecheck.js",
+    "preview": "node scripts/preview.js",
+    "test": "node scripts/selftest.js",
+    "check": "node --check MMM-SourcedFacts.js && node --check node_helper.js && node --check lib/wikimedia.js && node --check lib/pool.js && node --check lib/feed.js && node --check lib/tone.js && node --check scripts/harvest.js && node --check scripts/reclean.js && node --check scripts/validate.js && node --check scripts/livecheck.js && node --check scripts/preview.js && node --check scripts/selftest.js"
+  },
+  "keywords": [
+    "magicmirror",
+    "magicmirror2",
+    "facts",
+    "wikipedia",
+    "wikimedia",
+    "onthisday"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
