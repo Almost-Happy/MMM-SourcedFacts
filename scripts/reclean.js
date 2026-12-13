@@ -13,6 +13,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const nlwiki = require("../lib/nlwiki");
 
 const FACT_DIR = path.join(__dirname, "..", "facts");
 
@@ -35,12 +36,20 @@ for (const name of fs.readdirSync(FACT_DIR).filter((f) => /^sourced-.*\.json$/.t
 		const key = text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 		if (seen.has(key)) continue;
 		seen.add(key);
-		facts.push(Object.assign({}, fact, { text }));
+		const copy = Object.assign({}, fact, { text });
+		// Facts sourced to a date page carry no article title; name that page so
+		// the on-screen source line reads "Wikipedia · 13 december".
+		if (copy.sourceKind === "datepage" && copy.month && copy.day) {
+			copy.title = `${copy.day} ${nlwiki.monthName(copy.month, copy.lang || "nl")}`;
+			copy.pageTitle = copy.title.replace(/ /g, "_");
+		}
+		facts.push(copy);
 	}
 
 	data.facts = facts;
 	data.count = facts.length;
 	data.recleaned = new Date().toISOString();
-	fs.writeFileSync(file, JSON.stringify(data, null, 1));
+	// compact: these files are megabytes of generated data
+	fs.writeFileSync(file, JSON.stringify(data));
 	console.log(`${name}: ${data.facts.length} facts`);
 }

@@ -8,11 +8,16 @@
 .sf-text {
 	margin: 0 auto;
 	line-height: 1.35;
+	/* the mirror often has a bright photo behind it; without a shadow the text
+	   (and especially the small source line) becomes unreadable */
+	text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 0 3px rgba(0, 0, 0, 0.9);
 }
 
-.sf-source {
+.sourced-facts .sf-source {
 	margin: 6px auto 0 auto;
 	line-height: 1.2;
-	opacity: 0.65;
-	font-size: 60%;
+	font-size: 62%;
+	color: #e6e6e6;
+	opacity: 0.9;
+	text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 0 3px rgba(0, 0, 0, 0.9);
 }

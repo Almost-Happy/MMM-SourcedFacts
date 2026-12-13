@@ -109,7 +109,7 @@ node scripts/livecheck.js en   # end-to-end: feed -> batch, prints samples
 node scripts/preview.js out.html nl  # standalone HTML preview, no mirror needed
 ```
 
-`npm test` runs `scripts/selftest.js` (26 assertions) and `npm run check`
+`npm test` runs `scripts/selftest.js` (30 assertions) and `npm run check`
 (node syntax checks on every source file).
 
 ## How it works

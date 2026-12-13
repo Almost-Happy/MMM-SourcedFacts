@@ -16,6 +16,7 @@
 const pool = require("../lib/pool");
 const tone = require("../lib/tone");
 const w = require("../lib/wikimedia");
+const nlwiki = require("../lib/nlwiki");
 
 const args = process.argv.slice(2);
 const urlIdx = args.indexOf("--check-urls");
@@ -65,11 +66,21 @@ function checkDataset(data) {
 }
 
 async function checkUrls(facts, count) {
+  // Facts without an article title point at the wiki's date page itself; build
+  // that page's title from month/day so the summary API can be asked about it.
   const picks = pool.sample(facts, count);
   let good = 0;
   for (const fact of picks) {
-    const title = fact.pageTitle || fact.title || "";
-    const res = await w.getJson(w.summaryUrl(fact.lang || lang, title));
+    const factLang = fact.lang || args.lang || "en";
+    const title =
+      fact.pageTitle ||
+      fact.title ||
+      (fact.month && fact.day ? `${fact.day} ${nlwiki.monthName(fact.month, factLang)}` : "");
+    if (!title) {
+      fail(`no title to check: ${fact.source}`);
+      continue;
+    }
+    const res = await w.getJson(w.summaryUrl(factLang, title));
     if (res.json) good += 1;
     else fail(`source unreachable (${res.error}): ${fact.source}`);
   }

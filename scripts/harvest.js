@@ -78,7 +78,8 @@ async function harvestLang(lang) {
   };
   const file = path.join(OUT_DIR, `sourced-${lang}.json`);
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  fs.writeFileSync(file, JSON.stringify(payload, null, 1));
+  // compact on purpose: these datasets run to thousands of entries
+  fs.writeFileSync(file, JSON.stringify(payload));
   process.stderr.write(
     `${lang}: ${unique.length} unieke feiten (${failed} mislukte requests) -> ${file}\n`
   );

@@ -78,6 +78,7 @@ function normalize(text) {
 	};
 
 	fs.mkdirSync(path.dirname(OUT), { recursive: true });
-	fs.writeFileSync(OUT, JSON.stringify(payload, null, 1));
+	// compact on purpose: the dataset is ~13k entries and pretty-printing adds ~30%
+	fs.writeFileSync(OUT, JSON.stringify(payload));
 	process.stderr.write(`${unique.length} unieke NL-feiten (${failed} mislukte pagina's) -> ${OUT}\n`);
 })();
