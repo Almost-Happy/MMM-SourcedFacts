@@ -13,18 +13,35 @@ Wikipedia · Treaty of Picquigny
 
 ## Where the facts come from
 
-Two sources, both Wikimedia:
+Three Wikimedia sources, no hand-written or invented text, and no API key:
 
-1. **Live** — the [Wikimedia "on this day" feed](https://api.wikimedia.org/feed/v1/wikipedia/en/onthisday/selected/MM/DD)
+1. **Live (English)** — the [Wikimedia "on this day" feed](https://api.wikimedia.org/feed/v1/wikipedia/en/onthisday/selected/MM/DD)
    for today's date. Each item ships with the article it is based on, which is
    what the module shows as the source line.
-2. **Bundled dataset** — `facts/sourced-en.json`: 6.441 facts harvested from that
-   same feed across all 366 days (`npm run harvest`). This is what the module
-   falls back to when the network is down, when the mirror boots before DNS is
-   up, or when you switch to `source: "cached"`.
+2. **Bundled English dataset** — `facts/sourced-en.json`: 6.441 facts harvested from
+   that same feed across all 366 days. This is the fallback when the network is
+   down, when the mirror boots before DNS is up, or with `source: "cached"`.
+3. **Bundled Dutch dataset** — `facts/sourced-nl.json`: facts taken from
+   nl.wikipedia's own date pages (`13 december` → section *Gebeurtenissen*,
+   roughly 40 entries per day). Native Dutch, **not** a machine translation, and
+   every entry carries month/day, so "today in history" works offline in Dutch.
+   Each fact also keeps its subsection (algemeen, kunst, sport, oorlog, ...),
+   which the tone filter uses.
 
-There is no API key, no account and no quiz-question dump. The dataset is *generated*,
-not authored: `scripts/harvest.js` fetches it, `scripts/validate.js` checks it
+Pick between them with `lang`:
+
+```javascript
+config: { lang: "nl" }   // Dutch: nl.wikipedia date pages, today's facts offline
+config: { lang: "en" }   // English: live feed + English dataset
+```
+
+The Wikimedia onthisday *feed* only exists for some languages (en, de, fr, es, ...;
+**not** nl). The module detects that: on a 404 it stops asking and uses the
+day-tagged facts from the dataset instead, which is why Dutch works without a feed.
+
+There is no API key, no account and no quiz-question dump. The datasets are
+*generated*, not authored: `scripts/harvest.js` (English) and
+`scripts/harvest-nl.js` (Dutch) fetch them, `scripts/validate.js` checks them
 (every entry needs text, a year and a resolvable wikipedia.org source URL).
 
 ## Install
@@ -46,7 +63,7 @@ No `npm install` is needed: the module has zero dependencies.
     updateInterval: 20,   // seconds per fact
     fadeSpeed: 1,         // seconds of fade
     source: "hybrid",     // hybrid | onthisday | cached
-    lang: "en",
+    lang: "nl",           // "nl" = Dutch date pages, "en" = English feed + dataset
     showSource: true,
     tone: "family",
   },
@@ -57,38 +74,42 @@ No `npm install` is needed: the module has zero dependencies.
 | --- | --- | --- |
 | `updateInterval` | `20` | seconds a fact stays on screen |
 | `fadeSpeed` | `1` | fade duration in seconds |
-| `source` | `hybrid` | `hybrid` = today's feed + dataset filler, `onthisday` = feed only, `cached` = dataset only, never touches the network |
-| `lang` | `en` | feed language; Wikimedia's onthisday feed has no `nl`, so `en` is the sensible default |
+| `source` | `hybrid` | `hybrid` = today's facts + dataset filler, `onthisday` = today's facts only, `cached` = the rest of the dataset only, no day-selection |
+| `lang` | `en` | `nl` = Dutch dataset from nl.wikipedia date pages (works offline, today's facts included); `en`/`de`/`fr`/... = live Wikimedia feed plus the English dataset as filler |
 | `todayOnly` | `false` | restrict to facts tagged with today's month/day (few, so it repeats; off by default) |
 | `showSource` | `true` | show the `Wikipedia · Article` line under the fact |
 | `maxLength` | `220` | drop longer facts |
-| `tone` | `family` | `family` filters war/disaster/crime wording, `all` keeps everything |
+| `tone` | `family` | `family` drops whole war/disaster/crime sections and blocks grim wording, `all` keeps everything |
 | `toneBlocklist` | `[]` | extra words to filter, on top of the built-in list |
+| `blockedSections` | `["oorlog","criminaliteit","rampen"]` | sections from the Dutch date pages to skip for tone `family` |
 | `batchSize` | `400` | facts sent to the frontend per refresh |
 | `maxWidth` | `85%` | CSS width of the text block |
 | `refreshInterval` | `60` | minutes between pool refreshes |
 
 ### Tone
 
-The raw feed is encyclopaedic: a large share of it is war, disasters and crime.
-That is not what you want in a living room, so `tone: "family"` filters those
-entries (about 47% of the dataset survives). It is a **keyword blocklist, not a
-classifier** — extend it with `toneBlocklist: ["torture", "bombardment"]` or turn
-it off with `tone: "all"`.
+The raw material is encyclopaedic: a large share of it is war, disasters and
+crime. That is not what you want in a living room, so `tone: "family"` filters it:
+for the English set about 47% survives, for the Dutch set whole sections
+(`oorlog`, `criminaliteit`, `rampen`) are dropped outright — the Dutch date pages
+label their own entries, which beats keyword guessing. On top of that a keyword
+blocklist runs (`toneBlocklist: ["torture"]` to extend, `tone: "all"` to disable).
 
 ## Scripts
 
 ```bash
-npm run harvest          # refetch the dataset from Wikimedia (all 366 days, ~2 min)
+npm run harvest          # English dataset from the Wikimedia feed (366 days, ~2 min)
+npm run harvest:nl       # Dutch dataset from nl.wikipedia date pages (~4 min)
 node scripts/harvest.js en de fr
 node scripts/reclean.js  # re-apply text cleaning rules without refetching
-node scripts/validate.js en --check-urls 25   # integrity + live HTTP 200 check
-npm test                 # offline logic tests (pool, tone, dataset)
-node scripts/livecheck.js en                  # end-to-end: feed -> batch, print samples
-node scripts/preview.js  # standalone HTML preview of the frontend, no mirror needed
+npm run validate         # integrity of the English dataset
+npm run validate:nl -- --check-urls 25   # + live HTTP 200 check on 25 sources
+npm test                 # offline logic tests (pool, tone, nlwiki parser, datasets)
+node scripts/livecheck.js en   # end-to-end: feed -> batch, prints samples
+node scripts/preview.js out.html nl  # standalone HTML preview, no mirror needed
 ```
 
-`npm test` runs `scripts/selftest.js` (19 assertions) and `npm run check`
+`npm test` runs `scripts/selftest.js` (26 assertions) and `npm run check`
 (node syntax checks on every source file).
 
 ## How it works
@@ -119,9 +140,12 @@ node scripts/preview.js  # standalone HTML preview of the frontend, no mirror ne
 
 ## Known limits
 
-- Wikimedia's onthisday feed exists for a limited set of languages (`en`, `de`,
-  `fr`, `es`, ...; **not** `nl`). For Dutch facts you would need a Dutch dataset
-  of your own.
-- The feed is date-bound: the same day next year shows largely the same events.
+- The Wikimedia onthisday *feed* exists for a limited set of languages (`en`, `de`,
+  `fr`, `es`, ...; **not** `nl`). Dutch therefore uses the date pages of
+  nl.wikipedia; those are harvested, so they are only as fresh as `harvest:nl`.
+- Everything is date-bound: the same day next year shows largely the same events.
 - Facts are summarised events, not trivia: they are accurate but not always
-  surprising.
+  surprising. The Dutch set leans historical (politics, science, sport).
+- The sources of the Dutch set are picked by a heuristic (the most specific
+  linked article, otherwise the date page itself). The `links` field in the
+  dataset keeps the alternatives, so a wrong pick is auditable.

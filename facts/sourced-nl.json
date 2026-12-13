@@ -1,0 +1,3987 @@
+{
+ "$comment": "Feiten in het Nederlands, uit de 'Gebeurtenissen'-sectie van de nl.wikipedia datum-pagina's (CC BY-SA 4.0). source = het meest specifieke gelinkte artikel, of de datum-pagina zelf. Opnieuw genereren: node scripts/harvest-nl.js",
+ "generated": "2026-12-13T19:30:31.809Z",
+ "lang": "nl",
+ "license": "CC BY-SA 4.0",
+ "count": 218,
+ "facts": [
+  {
+   "text": "Pertinax (keizer) wordt tegen zijn wil keizer van Rome (uitgeroepen op oudejaarsavond). De Senaat benoemt hem tot Pater Patriae (\"Vader des Vaderlands\").",
+   "year": 193,
+   "title": "Pertinax",
+   "pageTitle": "Pertinax (keizer)",
+   "source": "https://nl.wikipedia.org/wiki/Pertinax_(keizer)",
+   "sourceKind": "article",
+   "links": [
+    "193",
+    "Pertinax (keizer)",
+    "Oude Rome",
+    "oudejaarsavond"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Keizer Avitus wordt door de Senaat tot consul benoemd van het West-Romeinse Rijk en accepteert de purperen mantel tijdens zijn troonsbestijging.",
+   "year": 456,
+   "title": "consul",
+   "pageTitle": "Consul (Rome)",
+   "source": "https://nl.wikipedia.org/wiki/Consul_(Rome)",
+   "sourceKind": "article",
+   "links": [
+    "456",
+    "Avitus",
+    "Consul (Rome)",
+    "West-Romeinse Rijk"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Romanos IV Diogenes trouwt met Eudokia Makrembolitissa, de weduwe van keizer Constantijn X Doukas, en wordt gekroond tot keizer van Byzantium.",
+   "year": 1068,
+   "title": "Romanos IV Diogenes",
+   "pageTitle": "Romanos IV Diogenes",
+   "source": "https://nl.wikipedia.org/wiki/Romanos_IV_Diogenes",
+   "sourceKind": "article",
+   "links": [
+    "1068",
+    "Romanos IV Diogenes",
+    "Eudokia Makrembolitissa",
+    "Constantijn X Doukas"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Michaël VIII Palaiologos wordt uitgeroepen tot medekeizer van het keizerrijk Nicea.",
+   "year": 1259,
+   "title": "Michaël VIII Palaiologos",
+   "pageTitle": "Michaël VIII Palaiologos",
+   "source": "https://nl.wikipedia.org/wiki/Micha%C3%ABl_VIII_Palaiologos",
+   "sourceKind": "article",
+   "links": [
+    "1259",
+    "Michaël VIII Palaiologos",
+    "keizerrijk Nicea"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Albrecht II van Habsburg wordt tot koning van Hongarije gekroond.",
+   "year": 1438,
+   "title": "Albrecht II van Habsburg",
+   "pageTitle": "Albrecht II (rooms-koning)",
+   "source": "https://nl.wikipedia.org/wiki/Albrecht_II_(rooms-koning)",
+   "sourceKind": "article",
+   "links": [
+    "1438",
+    "Albrecht II (rooms-koning)",
+    "Lijst van koningen van Hongarije",
+    "Hongarije"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De Portugese ontdekkingsreiziger Gaspar de Lemos ontdekt de Baai van Guanabara. Hij ziet die aan voor een riviermonding en doopt hem vanwege de datum \"Januaririvier\", Rio de Janeiro.",
+   "year": 1502,
+   "title": "Gaspar de Lemos",
+   "pageTitle": "Gaspar de Lemos",
+   "source": "https://nl.wikipedia.org/wiki/Gaspar_de_Lemos",
+   "sourceKind": "article",
+   "links": [
+    "1502",
+    "Gaspar de Lemos",
+    "Baai van Guanabara",
+    "Rio de Janeiro (stad)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Bij Tull en 't Waal breekt de dijk van de Lek door. De wateroverlast reikt tot Amsterdam en Rotterdam. Om het herstel van de dijk te kunnen betalen geeft het Hoogheemraadschap van de Lekdijk Bovendams eeuwigdurende obligaties uit.",
+   "year": 1624,
+   "title": "Tull en 't Waal",
+   "pageTitle": "Tull en 't Waal",
+   "source": "https://nl.wikipedia.org/wiki/Tull_en_'t_Waal",
+   "sourceKind": "article",
+   "links": [
+    "1624",
+    "Tull en 't Waal",
+    "Lek (rivier)",
+    "Amsterdam"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Karel II wordt in Scone gekroond tot koning van Schotland.",
+   "year": 1651,
+   "title": "Karel II",
+   "pageTitle": "Karel II van Engeland",
+   "source": "https://nl.wikipedia.org/wiki/Karel_II_van_Engeland",
+   "sourceKind": "article",
+   "links": [
+    "1651",
+    "Karel II van Engeland",
+    "Scone (Schotland)",
+    "Lijst van koningen van Schotland"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Tussen New York en Boston begint een regelmatige postbestelling.",
+   "year": 1673,
+   "title": "New York",
+   "pageTitle": "New York (stad)",
+   "source": "https://nl.wikipedia.org/wiki/New_York_(stad)",
+   "sourceKind": "article",
+   "links": [
+    "1673",
+    "New York (stad)",
+    "Boston"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Rusland schakelt over naar de juliaanse kalender en gebruikt niet langer de Anno Mundijaartelling.",
+   "year": 1700,
+   "title": "juliaanse kalender",
+   "pageTitle": "juliaanse kalender",
+   "source": "https://nl.wikipedia.org/wiki/juliaanse_kalender",
+   "sourceKind": "article",
+   "links": [
+    "1700",
+    "Rusland",
+    "juliaanse kalender",
+    "Anno Mundi"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Johan V wordt officieel ingehuldigd als koning van Portugal.",
+   "year": 1707,
+   "title": "Johan V",
+   "pageTitle": "Johan V van Portugal",
+   "source": "https://nl.wikipedia.org/wiki/Johan_V_van_Portugal",
+   "sourceKind": "article",
+   "links": [
+    "1707",
+    "Johan V van Portugal",
+    "Lijst van koningen van Portugal",
+    "Portugal"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Bouveteiland wordt ontdekt door de Franse ontdekkingsreiziger Jean-Baptiste Charles Bouvet de Lozier.",
+   "year": 1739,
+   "title": "Jean-Baptiste Charles Bouvet de Lozier",
+   "pageTitle": "Jean-Baptiste Charles Bouvet de Lozier",
+   "source": "https://nl.wikipedia.org/wiki/Jean-Baptiste_Charles_Bouvet_de_Lozier",
+   "sourceKind": "article",
+   "links": [
+    "1739",
+    "Bouveteiland",
+    "Jean-Baptiste Charles Bouvet de Lozier"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Het eerste exemplaar van The Daily Universal Register (het latere The Times) wordt gepubliceerd.",
+   "year": 1785,
+   "title": "The Times",
+   "pageTitle": "The Times",
+   "source": "https://nl.wikipedia.org/wiki/The_Times",
+   "sourceKind": "article",
+   "links": [
+    "1785",
+    "The Times"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Door de Act of Union worden Groot-Brittannië en Ierland verenigd tot het Verenigd Koninkrijk.",
+   "year": 1801,
+   "title": "Act of Union",
+   "pageTitle": "Act of Union (1800)",
+   "source": "https://nl.wikipedia.org/wiki/Act_of_Union_(1800)",
+   "sourceKind": "article",
+   "links": [
+    "1801",
+    "Act of Union (1800)",
+    "Koninkrijk Groot-Brittannië",
+    "Ierland (eiland)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De astronoom Giuseppe Piazzi ontdekt de eerste, en tevens grootste, planetoïde Ceres (diameter 974,6 kilometer).",
+   "year": 1801,
+   "title": "Giuseppe Piazzi",
+   "pageTitle": "Giuseppe Piazzi",
+   "source": "https://nl.wikipedia.org/wiki/Giuseppe_Piazzi",
+   "sourceKind": "article",
+   "links": [
+    "1801",
+    "Giuseppe Piazzi",
+    "planetoïde",
+    "Ceres (dwergplaneet)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Einde van de Franse overheersing in Haïti. Haïti wordt de eerste zwarte republiek en het tweede onafhankelijke land in Noord-Amerika na de Verenigde Staten.",
+   "year": 1804,
+   "title": "Verenigde Staten",
+   "pageTitle": "Verenigde Staten",
+   "source": "https://nl.wikipedia.org/wiki/Verenigde_Staten",
+   "sourceKind": "article",
+   "links": [
+    "1804",
+    "Frankrijk",
+    "Haïti",
+    "Noord-Amerika"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De Franse republikeinse kalender wordt afgeschaft. De gregoriaanse kalender wordt opnieuw ingevoerd.",
+   "year": 1806,
+   "title": "Franse republikeinse kalender",
+   "pageTitle": "Franse republikeinse kalender",
+   "source": "https://nl.wikipedia.org/wiki/Franse_republikeinse_kalender",
+   "sourceKind": "article",
+   "links": [
+    "1806",
+    "Franse republikeinse kalender",
+    "gregoriaanse kalender"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De slavenhandel naar de Verenigde Staten wordt verboden.",
+   "year": 1808,
+   "title": "slavenhandel",
+   "pageTitle": "trans-Atlantische slavenhandel",
+   "source": "https://nl.wikipedia.org/wiki/trans-Atlantische_slavenhandel",
+   "sourceKind": "article",
+   "links": [
+    "1808",
+    "trans-Atlantische slavenhandel"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Staatsgreep in Spanje door generaal Rafael del Riego.",
+   "year": 1820,
+   "title": "Rafael del Riego",
+   "pageTitle": "Rafael del Riego",
+   "source": "https://nl.wikipedia.org/wiki/Rafael_del_Riego",
+   "sourceKind": "article",
+   "links": [
+    "1820",
+    "Spanje",
+    "Rafael del Riego"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De Duitse Zollverein treedt in werking. Deze economische vereniging is de eerste aanzet tot de Duitse eenheid.",
+   "year": 1834,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1834",
+    "Zollverein"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In Nederland wordt de postzegel ingevoerd. Zie ook: Eerste postzegelemissie Nederland.",
+   "year": 1852,
+   "title": "Eerste postzegelemissie Nederland",
+   "pageTitle": "Eerste postzegelemissie Nederland",
+   "source": "https://nl.wikipedia.org/wiki/Eerste_postzegelemissie_Nederland",
+   "sourceKind": "article",
+   "links": [
+    "1852",
+    "Nederland",
+    "postzegel",
+    "Eerste postzegelemissie Nederland"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Abraham Lincoln ondertekent de emancipatieproclamatie.",
+   "year": 1863,
+   "title": "Abraham Lincoln",
+   "pageTitle": "Abraham Lincoln",
+   "source": "https://nl.wikipedia.org/wiki/Abraham_Lincoln",
+   "sourceKind": "article",
+   "links": [
+    "1863",
+    "Abraham Lincoln",
+    "emancipatieproclamatie"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Japan gaat over op de gregoriaanse kalender.",
+   "year": 1873,
+   "title": "gregoriaanse kalender",
+   "pageTitle": "gregoriaanse kalender",
+   "source": "https://nl.wikipedia.org/wiki/gregoriaanse_kalender",
+   "sourceKind": "article",
+   "links": [
+    "1873",
+    "Japan",
+    "gregoriaanse kalender"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Koningin Victoria wordt uitgeroepen tot keizerin van India.",
+   "year": 1877,
+   "title": "Victoria",
+   "pageTitle": "Victoria van het Verenigd Koninkrijk",
+   "source": "https://nl.wikipedia.org/wiki/Victoria_van_het_Verenigd_Koninkrijk",
+   "sourceKind": "article",
+   "links": [
+    "1877",
+    "Victoria van het Verenigd Koninkrijk",
+    "keizer",
+    "India"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De aanleg van het Panamakanaal vangt aan.",
+   "year": 1881,
+   "title": "Panamakanaal",
+   "pageTitle": "Panamakanaal",
+   "source": "https://nl.wikipedia.org/wiki/Panamakanaal",
+   "sourceKind": "article",
+   "links": [
+    "1881",
+    "Panamakanaal"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Opening van Ellis Island, de plek waar alle immigranten de Verenigde Staten van Amerika binnenkomen.",
+   "year": 1892,
+   "title": "Ellis Island",
+   "pageTitle": "Ellis Island",
+   "source": "https://nl.wikipedia.org/wiki/Ellis_Island",
+   "sourceKind": "article",
+   "links": [
+    "1892",
+    "Ellis Island",
+    "immigratie",
+    "Verenigde Staten"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Einde van de Spaanse overheersing in Cuba.",
+   "year": 1899,
+   "title": "Cuba",
+   "pageTitle": "Cuba (land)",
+   "source": "https://nl.wikipedia.org/wiki/Cuba_(land)",
+   "sourceKind": "article",
+   "links": [
+    "1899",
+    "Spanje",
+    "Cuba (land)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In Duitsland wordt het Bürgerliches Gesetzbuch van kracht.",
+   "year": 1900,
+   "title": "Bürgerliches Gesetzbuch",
+   "pageTitle": "Bürgerliches Gesetzbuch",
+   "source": "https://nl.wikipedia.org/wiki/B%C3%BCrgerliches_Gesetzbuch",
+   "sourceKind": "article",
+   "links": [
+    "1900",
+    "Duitsland",
+    "Bürgerliches Gesetzbuch"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Oprichting van het Gemenebest van Australië.",
+   "year": 1901,
+   "title": "Australië",
+   "pageTitle": "Australië (land)",
+   "source": "https://nl.wikipedia.org/wiki/Australi%C3%AB_(land)",
+   "sourceKind": "article",
+   "links": [
+    "1901",
+    "Australië (land)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Het Nederlands Verbond van Vakverenigingen (NVV) wordt opgericht. Henri Polak wordt voorzitter.",
+   "year": 1906,
+   "title": "Nederlands Verbond van Vakverenigingen",
+   "pageTitle": "Nederlands Verbond van Vakverenigingen",
+   "source": "https://nl.wikipedia.org/wiki/Nederlands_Verbond_van_Vakverenigingen",
+   "sourceKind": "article",
+   "links": [
+    "1906",
+    "Nederlands Verbond van Vakverenigingen",
+    "Henri Polak"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In China wordt de republiek uitgeroepen.",
+   "year": 1912,
+   "title": "China",
+   "pageTitle": "Republiek China (1911-1928)",
+   "source": "https://nl.wikipedia.org/wiki/Republiek_China_(1911-1928)",
+   "sourceKind": "article",
+   "links": [
+    "1912",
+    "Republiek China (1911-1928)",
+    "republiek"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De eerste regelmatige luchtlijn ter wereld wordt in Florida in gebruik genomen.",
+   "year": 1914,
+   "title": "Florida",
+   "pageTitle": "Florida (staat)",
+   "source": "https://nl.wikipedia.org/wiki/Florida_(staat)",
+   "sourceKind": "article",
+   "links": [
+    "1914",
+    "Florida (staat)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Anastasio Somoza García wordt President van Nicaragua.",
+   "year": 1937,
+   "title": "Anastasio Somoza García",
+   "pageTitle": "Anastasio Somoza García",
+   "source": "https://nl.wikipedia.org/wiki/Anastasio_Somoza_Garc%C3%ADa",
+   "sourceKind": "article",
+   "links": [
+    "1937",
+    "Anastasio Somoza García",
+    "President",
+    "Nicaragua"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Het Belgisch Vakverbond, voorloper van het ABVV, wordt opgericht.",
+   "year": 1938,
+   "title": "ABVV",
+   "pageTitle": "Algemeen Belgisch Vakverbond",
+   "source": "https://nl.wikipedia.org/wiki/Algemeen_Belgisch_Vakverbond",
+   "sourceKind": "article",
+   "links": [
+    "1938",
+    "Algemeen Belgisch Vakverbond"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In Washington ondertekenen de vertegenwoordigers van 26 landen (waaronder Nederland en België) die in oorlog zijn met de Asmogendheden de beginselen van het Atlantisch Handvest.",
+   "year": 1942,
+   "title": "Washington",
+   "pageTitle": "Washington D.C.",
+   "source": "https://nl.wikipedia.org/wiki/Washington_D.C.",
+   "sourceKind": "article",
+   "links": [
+    "1942",
+    "Washington D.C.",
+    "Nederland",
+    "België"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Het Nederlandse handbal, sinds 1926 opererend onder de vleugels van het Koninklijk Nederlands Gymnastiek Verbond, komt op eigen benen te staan met de oprichting van het Nederlands Handbal Verbond (NHV).",
+   "year": 1942,
+   "title": "Gymnastiek",
+   "pageTitle": "Gymnastiek (sport)",
+   "source": "https://nl.wikipedia.org/wiki/Gymnastiek_(sport)",
+   "sourceKind": "article",
+   "links": [
+    "1942",
+    "Nederland",
+    "handbal",
+    "1926"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In de Verenigde Staten wordt de eerste elektronische computer (de ENIAC) vervaardigd.",
+   "year": 1946,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1946",
+    "computer",
+    "ENIAC"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De douaneovereenkomst van de Benelux treedt in werking.",
+   "year": 1948,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1948",
+    "Benelux"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In Italië treedt de democratische republikeinse grondwet in werking.",
+   "year": 1948,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1948",
+    "Italië"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De Vietminh begint in Tonkin onder leiding van Hồ Chí Minh een groot offensief tegen de Franse troepen.",
+   "year": 1950,
+   "title": "Hồ Chí Minh",
+   "pageTitle": "Hồ Chí Minh",
+   "source": "https://nl.wikipedia.org/wiki/H%E1%BB%93_Ch%C3%AD_Minh",
+   "sourceKind": "article",
+   "links": [
+    "1950",
+    "Vietminh",
+    "Hồ Chí Minh"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Nederland krijgt ingevolge de overeenkomst tussen de geallieerde mogendheden inzake de van Duitsland te ontvangen herstelbetalingen 30.646 kg goud toegewezen.",
+   "year": 1950,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1950",
+    "Nederland",
+    "Duitsland",
+    "goud"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Soedan wordt onafhankelijk van het Verenigd Koninkrijk en Egypte.",
+   "year": 1956,
+   "title": "Verenigd Koninkrijk",
+   "pageTitle": "Verenigd Koninkrijk",
+   "source": "https://nl.wikipedia.org/wiki/Verenigd_Koninkrijk",
+   "sourceKind": "article",
+   "links": [
+    "1956",
+    "Soedan",
+    "Verenigd Koninkrijk",
+    "Egypte (land)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De Cubaanse president Fulgencio Batista wordt afgezet door Fidel Castro.",
+   "year": 1959,
+   "title": "Cubaanse",
+   "pageTitle": "Cuba (land)",
+   "source": "https://nl.wikipedia.org/wiki/Cuba_(land)",
+   "sourceKind": "article",
+   "links": [
+    "1959",
+    "Cuba (land)",
+    "Fulgencio Batista",
+    "Fidel Castro"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "West-Samoa wordt onafhankelijk van Nieuw-Zeeland.",
+   "year": 1962,
+   "title": "Nieuw-Zeeland",
+   "pageTitle": "Nieuw-Zeeland",
+   "source": "https://nl.wikipedia.org/wiki/Nieuw-Zeeland",
+   "sourceKind": "article",
+   "links": [
+    "1962",
+    "Samoa",
+    "Nieuw-Zeeland"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In Nederland treedt een rijksregeling in werking voor de subsidiëring van alle amateuristische kunstbeoefening.",
+   "year": 1964,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1964"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Eerste nieuwjaarsduik in de Noordzee bij Scheveningen, georganiseerd door zwemclub Residentie. De acht dappere deelnemers krijgen warme erwtensoep.",
+   "year": 1965,
+   "title": "nieuwjaarsduik",
+   "pageTitle": "nieuwjaarsduik",
+   "source": "https://nl.wikipedia.org/wiki/nieuwjaarsduik",
+   "sourceKind": "article",
+   "links": [
+    "1965",
+    "nieuwjaarsduik",
+    "Scheveningen",
+    "erwtensoep"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Het sportprogramma Langs de Lijn wordt voor het eerst uitgezonden op de Nederlandse radio.",
+   "year": 1967,
+   "title": "sportprogramma",
+   "pageTitle": "Sportprogramma (radio en televisie)",
+   "source": "https://nl.wikipedia.org/wiki/Sportprogramma_(radio_en_televisie)",
+   "sourceKind": "article",
+   "links": [
+    "1967",
+    "Sportprogramma (radio en televisie)",
+    "NOS Langs de Lijn",
+    "radio"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Nederland start met kleurentelevisie-uitzendingen.",
+   "year": 1968,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1968"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De btw (Belasting over Toegevoegde Waarde) wordt in Nederland geïntroduceerd.",
+   "year": 1969,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1969",
+    "btw",
+    "Nederland"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In de Verenigde Staten wordt reclame voor sigaretten op de televisie verboden.",
+   "year": 1971,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1971"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Denemarken, Ierland en het Verenigd Koninkrijk treden toe tot de EEG.",
+   "year": 1973,
+   "title": "EEG",
+   "pageTitle": "Europese Economische Gemeenschap",
+   "source": "https://nl.wikipedia.org/wiki/Europese_Economische_Gemeenschap",
+   "sourceKind": "article",
+   "links": [
+    "1973",
+    "Europese Economische Gemeenschap"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Een Boeing 747 van Air India, op weg naar Dubai, stort twee minuten na vertrek uit Bombay neer. Er vallen 213 doden.",
+   "year": 1978,
+   "title": "Boeing 747",
+   "pageTitle": "Boeing 747",
+   "source": "https://nl.wikipedia.org/wiki/Boeing_747",
+   "sourceKind": "article",
+   "links": [
+    "1978",
+    "Boeing 747",
+    "Air India",
+    "Dubai (stad)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Griekenland wordt lid van de Europese Gemeenschap.",
+   "year": 1981,
+   "title": "Europese Gemeenschap",
+   "pageTitle": "Europese Gemeenschap",
+   "source": "https://nl.wikipedia.org/wiki/Europese_Gemeenschap",
+   "sourceKind": "article",
+   "links": [
+    "1981",
+    "Griekenland",
+    "Europese Gemeenschap"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De Nederlandse militaire vrouwenafdelingen MARVA en Milva worden opgeheven.",
+   "year": 1982,
+   "title": "MARVA",
+   "pageTitle": "Marine Vrouwenafdeling",
+   "source": "https://nl.wikipedia.org/wiki/Marine_Vrouwenafdeling",
+   "sourceKind": "article",
+   "links": [
+    "1982",
+    "Nederland",
+    "Marine Vrouwenafdeling",
+    "Militaire Vrouwenafdeling"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In de Nederlandstalige gemeente Voeren (België), wordt de omstreden Franstalige José Happart geïnstalleerd als burgemeester. Hij weigert Nederlands te leren.",
+   "year": 1983,
+   "title": "België",
+   "pageTitle": "België (hoofdbetekenis)",
+   "source": "https://nl.wikipedia.org/wiki/Belgi%C3%AB_(hoofdbetekenis)",
+   "sourceKind": "article",
+   "links": [
+    "1983",
+    "Voeren",
+    "België (hoofdbetekenis)",
+    "José Happart"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Aruba scheidt zich af van de overige Nederlandse Antillen en wordt een autonoom onderdeel van het Koninkrijk der Nederlanden.",
+   "year": 1986,
+   "title": "Nederlandse Antillen",
+   "pageTitle": "Nederlandse Antillen",
+   "source": "https://nl.wikipedia.org/wiki/Nederlandse_Antillen",
+   "sourceKind": "article",
+   "links": [
+    "1986",
+    "Aruba",
+    "Nederlandse Antillen",
+    "Nederland"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De Nederlandse PTT wordt geprivatiseerd.",
+   "year": 1989,
+   "title": "PTT",
+   "pageTitle": "PTT (Nederland)",
+   "source": "https://nl.wikipedia.org/wiki/PTT_(Nederland)",
+   "sourceKind": "article",
+   "links": [
+    "1989",
+    "PTT (Nederland)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De złoty wordt in Polen met meer dan 50% gedevalueerd. Sommige prijzen stijgen zo met 400%.",
+   "year": 1990,
+   "title": "złoty",
+   "pageTitle": "Poolse złoty",
+   "source": "https://nl.wikipedia.org/wiki/Poolse_z%C5%82oty",
+   "sourceKind": "article",
+   "links": [
+    "1990",
+    "Poolse złoty",
+    "Polen",
+    "devaluatie"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In Nederland treedt het Nieuw Burgerlijk Wetboek in werking. Er is 45 jaar aan gewerkt.",
+   "year": 1992,
+   "title": "Nieuw Burgerlijk Wetboek",
+   "pageTitle": "Burgerlijk Wetboek (Nederland)",
+   "source": "https://nl.wikipedia.org/wiki/Burgerlijk_Wetboek_(Nederland)",
+   "sourceKind": "article",
+   "links": [
+    "1992",
+    "Burgerlijk Wetboek (Nederland)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Tsjecho-Slowakije wordt gesplitst in Tsjechië en Slowakije.",
+   "year": 1993,
+   "title": "Tsjecho-Slowakije",
+   "pageTitle": "Tsjecho-Slowakije",
+   "source": "https://nl.wikipedia.org/wiki/Tsjecho-Slowakije",
+   "sourceKind": "article",
+   "links": [
+    "1993",
+    "Tsjecho-Slowakije",
+    "Tsjechië",
+    "Slowakije"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Op de beurs van Amsterdam wordt de naam EOE-index officieel veranderd in AEX.",
+   "year": 1994,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1994",
+    "Amsterdam",
+    "AEX"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In België stelt Proximus het eerste netwerk voor mobiele telefonie open.",
+   "year": 1994,
+   "title": "België",
+   "pageTitle": "België (hoofdbetekenis)",
+   "source": "https://nl.wikipedia.org/wiki/Belgi%C3%AB_(hoofdbetekenis)",
+   "sourceKind": "article",
+   "links": [
+    "1994",
+    "België (hoofdbetekenis)",
+    "Proximus",
+    "Mobiele telefoon"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Oostenrijk, Finland en Zweden treden toe tot de Europese Unie.",
+   "year": 1995,
+   "title": "Europese Unie",
+   "pageTitle": "Europese Unie",
+   "source": "https://nl.wikipedia.org/wiki/Europese_Unie",
+   "sourceKind": "article",
+   "links": [
+    "1995",
+    "Oostenrijk",
+    "Finland",
+    "Zweden"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Provinciale Staten van Friesland besluit dat de provincie officieel Fryslân heet.",
+   "year": 1997,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1997",
+    "Friesland"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De euro wordt giraal ingevoerd. Een euro wordt 2,20371 gulden waard, of 40,3399 Belgische frank.",
+   "year": 1999,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1999",
+    "euro"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De gevreesde mondiale computerstoring als gevolg van de millenniumbug blijft uit.",
+   "year": 2000,
+   "title": "millenniumbug",
+   "pageTitle": "millenniumbug",
+   "source": "https://nl.wikipedia.org/wiki/millenniumbug",
+   "sourceKind": "article",
+   "links": [
+    "2000",
+    "millenniumbug"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Zonenummers worden verplicht in België bij elk telefoongesprek in het binnenland.",
+   "year": 2000,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "2000",
+    "Netnummer",
+    "telefonie"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Bij een brand in een café in Volendam komen veertien jonge mensen om. Er vallen 180 gewonden.",
+   "year": 2001,
+   "title": "brand in een café",
+   "pageTitle": "Cafébrand Volendam",
+   "source": "https://nl.wikipedia.org/wiki/Caf%C3%A9brand_Volendam",
+   "sourceKind": "article",
+   "links": [
+    "2001",
+    "Cafébrand Volendam",
+    "Volendam"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In de Europese Unie moeten voortaan alle slachtrijpe runderen van 30 maanden en ouder op BSE worden getest.",
+   "year": 2001,
+   "title": "Europese Unie",
+   "pageTitle": "Europese Unie",
+   "source": "https://nl.wikipedia.org/wiki/Europese_Unie",
+   "sourceKind": "article",
+   "links": [
+    "2001",
+    "Europese Unie",
+    "Boviene spongiforme encefalopathie"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Officiële ingebruikneming van de euro in Europese Economische en Monetaire Unie als wettig betaalmiddel samen met Andorra, Monaco, San Marino en het Vaticaanstad.",
+   "year": 2002,
+   "title": "Europese",
+   "pageTitle": "Europa (werelddeel)",
+   "source": "https://nl.wikipedia.org/wiki/Europa_(werelddeel)",
+   "sourceKind": "article",
+   "links": [
+    "2002",
+    "euro",
+    "Europa (werelddeel)",
+    "Economische en Monetaire Unie"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Twaalf van de vijftien lidstaten van de Europese Unie nemen afscheid van hun 'eigen' valuta en stappen over op de euro.",
+   "year": 2002,
+   "title": "Europese Unie",
+   "pageTitle": "Europese Unie",
+   "source": "https://nl.wikipedia.org/wiki/Europese_Unie",
+   "sourceKind": "article",
+   "links": [
+    "2002",
+    "Europese Unie",
+    "euro"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Het Belgisch Staatsblad verschijnt enkel nog elektronisch en niet meer in gedrukte versie.",
+   "year": 2003,
+   "title": "Belgisch Staatsblad",
+   "pageTitle": "Belgisch Staatsblad",
+   "source": "https://nl.wikipedia.org/wiki/Belgisch_Staatsblad",
+   "sourceKind": "article",
+   "links": [
+    "2003",
+    "Belgisch Staatsblad"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Luiz Inácio Lula da Silva wordt president van Brazilië.",
+   "year": 2003,
+   "title": "Luiz Inácio Lula da Silva",
+   "pageTitle": "Luiz Inácio Lula da Silva",
+   "source": "https://nl.wikipedia.org/wiki/Luiz_In%C3%A1cio_Lula_da_Silva",
+   "sourceKind": "article",
+   "links": [
+    "2003",
+    "Luiz Inácio Lula da Silva",
+    "president",
+    "Brazilië"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Rusland sluit de gastoevoer naar Oekraïne af. Hierdoor ontstaat ook een gastekort in Europa.",
+   "year": 2006,
+   "title": "Europa",
+   "pageTitle": "Europa (werelddeel)",
+   "source": "https://nl.wikipedia.org/wiki/Europa_(werelddeel)",
+   "sourceKind": "article",
+   "links": [
+    "2006",
+    "Rusland",
+    "Oekraïne",
+    "Europa (werelddeel)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Slovenië voert de euro in als wettelijk betaalmiddel.",
+   "year": 2007,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "2007",
+    "Slovenië"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Een Boeing 737-400 van Adam Air verdwijnt boven Sulawesi, Indonesië van de radar. Alle 102 passagiers en bemanningsleden komen om.",
+   "year": 2007,
+   "title": "737-400",
+   "pageTitle": "Boeing 737",
+   "source": "https://nl.wikipedia.org/wiki/Boeing_737",
+   "sourceKind": "article",
+   "links": [
+    "2007",
+    "Boeing 737",
+    "Adam Air",
+    "Sulawesi"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Bulgarije en Roemenië worden lid van de Europese Unie, waardoor deze nu 27 leden telt.",
+   "year": 2007,
+   "title": "Europese Unie",
+   "pageTitle": "Europese Unie",
+   "source": "https://nl.wikipedia.org/wiki/Europese_Unie",
+   "sourceKind": "article",
+   "links": [
+    "2007",
+    "Bulgarije",
+    "Roemenië",
+    "Europese Unie"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De Nederlandse darter Raymond van Barneveld wint zijn eerste wereldtitel bij de Professional Darts Corporation door in de finale de Engelsman Phil Taylor met 7-6 te verslaan.",
+   "year": 2007,
+   "title": "Raymond van Barneveld",
+   "pageTitle": "Raymond van Barneveld",
+   "source": "https://nl.wikipedia.org/wiki/Raymond_van_Barneveld",
+   "sourceKind": "article",
+   "links": [
+    "2007",
+    "Raymond van Barneveld",
+    "PDC World Darts Championship 2007",
+    "Professional Darts Corporation"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Cyprus en Malta schakelen over op de euro als wettelijk betaalmiddel.",
+   "year": 2008,
+   "title": "Malta",
+   "pageTitle": "Malta (land)",
+   "source": "https://nl.wikipedia.org/wiki/Malta_(land)",
+   "sourceKind": "article",
+   "links": [
+    "2008",
+    "Cyprus",
+    "Malta (land)",
+    "euro"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De Nederlandse politieke partij Lijst Pim Fortuyn houdt op te bestaan.",
+   "year": 2008,
+   "title": "politieke partij",
+   "pageTitle": "Politieke partijen in Nederland",
+   "source": "https://nl.wikipedia.org/wiki/Politieke_partijen_in_Nederland",
+   "sourceKind": "article",
+   "links": [
+    "2008",
+    "Nederland",
+    "Politieke partijen in Nederland",
+    "Lijst Pim Fortuyn"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In de Europese Unie is het metriek stelsel als standaard ingevoerd.",
+   "year": 2009,
+   "title": "Europese Unie",
+   "pageTitle": "Europese Unie",
+   "source": "https://nl.wikipedia.org/wiki/Europese_Unie",
+   "sourceKind": "article",
+   "links": [
+    "2009",
+    "Europese Unie",
+    "metriek stelsel"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Slowakije heeft de euro als wettelijk betaalmiddel.",
+   "year": 2009,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "2009",
+    "Slowakije"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Televisiezender Jetix wordt na 5 jaar uitgezonden te hebben omgezet naar Disney XD.",
+   "year": 2010,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "2010",
+    "Jetix"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De Belgische politicus Herman Van Rompuy begint aan zijn ambtstermijn als eerste permanente voorzitter van de Europese Raad.",
+   "year": 2010,
+   "title": "Belgische",
+   "pageTitle": "België (hoofdbetekenis)",
+   "source": "https://nl.wikipedia.org/wiki/Belgi%C3%AB_(hoofdbetekenis)",
+   "sourceKind": "article",
+   "links": [
+    "2010",
+    "België (hoofdbetekenis)",
+    "Herman Van Rompuy",
+    "voorzitter van de Europese Raad"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Bij een aanslag op een christelijke kerk in de Egyptische stad Alexandrië komen 21 mensen om het leven. Acht mensen raken gewond.",
+   "year": 2011,
+   "title": "Egyptische",
+   "pageTitle": "Egypte (land)",
+   "source": "https://nl.wikipedia.org/wiki/Egypte_(land)",
+   "sourceKind": "article",
+   "links": [
+    "2011",
+    "Terrorisme",
+    "Egypte (land)",
+    "Alexandrië"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Estland schaft de Estische kroon af en voert de euro in.",
+   "year": 2011,
+   "title": "Estische kroon",
+   "pageTitle": "Estische kroon",
+   "source": "https://nl.wikipedia.org/wiki/Estische_kroon",
+   "sourceKind": "article",
+   "links": [
+    "2011",
+    "Estland",
+    "Estische kroon",
+    "euro"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Stierenvechten wordt verboden in de Spaanse regio Catalonië.",
+   "year": 2012,
+   "title": "Stierenvechten",
+   "pageTitle": "Stierenvechten",
+   "source": "https://nl.wikipedia.org/wiki/Stierenvechten",
+   "sourceKind": "article",
+   "links": [
+    "2012",
+    "Stierenvechten",
+    "Spanje",
+    "Catalonië"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Het verbod om alcoholische dranken te verkopen of te schenken aan jongeren in Nederland, vastgelegd in de Drank- en Horecawet (die inmiddels Alcoholwet heet). is verhoogd van 16 tot 18 jaar.",
+   "year": 2014,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "2014",
+    "Alcoholwet"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Letland treedt toe tot de eurozone en start met het omwisselen van zijn Letse lati in euro's.",
+   "year": 2014,
+   "title": "Letse lati",
+   "pageTitle": "Letse lats",
+   "source": "https://nl.wikipedia.org/wiki/Letse_lats",
+   "sourceKind": "article",
+   "links": [
+    "2014",
+    "Letland",
+    "eurozone",
+    "Letse lats"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Mayotte wordt een volwaardig overzees gebiedsdeel van de Europese Unie.",
+   "year": 2014,
+   "title": "Europese Unie",
+   "pageTitle": "Europese Unie",
+   "source": "https://nl.wikipedia.org/wiki/Europese_Unie",
+   "sourceKind": "article",
+   "links": [
+    "2014",
+    "Mayotte",
+    "Europese Unie"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Litouwen schakelt over naar de euro en wordt het negentiende lid van de eurozone.",
+   "year": 2015,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "2015",
+    "Litouwen",
+    "euro",
+    "eurozone"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In de nacht van 31 december 2016 op 1 januari 2017 wordt er een terroristische aanslag gepleegd op nachtclub Reina in Istanboel. Hierbij komen 39 mensen om en raken er 69 gewond. De aanslag wordt opgeëist door IS.",
+   "year": 2017,
+   "title": "terroristische aanslag gepleegd",
+   "pageTitle": "Aanslag op nachtclub in Istanboel op 1 januari 2017",
+   "source": "https://nl.wikipedia.org/wiki/Aanslag_op_nachtclub_in_Istanboel_op_1_januari_2017",
+   "sourceKind": "article",
+   "links": [
+    "2017",
+    "Aanslag op nachtclub in Istanboel op 1 januari 2017",
+    "Istanboel",
+    "Islamitische Staat (in Irak en de Levant)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "António Guterres wordt secretaris-generaal van de Verenigde Naties, hij volgt Ban Ki-moon op.",
+   "year": 2017,
+   "title": "António Guterres",
+   "pageTitle": "António Guterres",
+   "source": "https://nl.wikipedia.org/wiki/Ant%C3%B3nio_Guterres",
+   "sourceKind": "article",
+   "links": [
+    "2017",
+    "António Guterres",
+    "secretaris-generaal van de Verenigde Naties",
+    "Ban Ki-moon"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Leeuwarden en Valletta (Malta) zijn dit jaar Culturele hoofdstad van Europa.",
+   "year": 2018,
+   "title": "Leeuwarden",
+   "pageTitle": "Leeuwarden (stad)",
+   "source": "https://nl.wikipedia.org/wiki/Leeuwarden_(stad)",
+   "sourceKind": "article",
+   "links": [
+    "2018",
+    "Leeuwarden (stad)",
+    "Valletta",
+    "Malta (land)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Tijdens oud en nieuw ontstaat in en rondom de Nederlandse plaats Scheveningen op veel plekken brandschade door een regen van vonken. Oorzaak is een combinatie van harde wind en een vreugdevuur dat, tegen de regels in, te hoog gebouwd is.",
+   "year": 2019,
+   "title": "oud en nieuw",
+   "pageTitle": "oudejaarsavond",
+   "source": "https://nl.wikipedia.org/wiki/oudejaarsavond",
+   "sourceKind": "article",
+   "links": [
+    "2019",
+    "oudejaarsavond",
+    "Scheveningen",
+    "vonk"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De btw in Nederland gaat omhoog, het lage tarief gaat van 6 naar 9%, de dagelijkse boodschappen, de medicijnen, de kapper en de fietsenmaker valt daar onder meer onder.",
+   "year": 2019,
+   "title": "btw",
+   "pageTitle": "Omzetbelasting",
+   "source": "https://nl.wikipedia.org/wiki/Omzetbelasting",
+   "sourceKind": "article",
+   "links": [
+    "2019",
+    "Omzetbelasting"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Ruimtesonde New Horizons van NASA passeert de in de Kuipergordel gelegen planetoïde (486958) Arrokoth, ook bekend onder de bijnaam Ultima Thule en als 2014 MU69, op een kortste afstand van 3500 km.",
+   "year": 2019,
+   "title": "New Horizons",
+   "pageTitle": "New Horizons",
+   "source": "https://nl.wikipedia.org/wiki/New_Horizons",
+   "sourceKind": "article",
+   "links": [
+    "2019",
+    "Ruimtesonde",
+    "New Horizons",
+    "National Aeronautics and Space Administration"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Tabaksproducten zoals sigaretten en rol- en waterpijptabak, en aanverwante producten moeten in België verkocht worden in een neutrale verpakking, zonder logo's of promotieteksten.",
+   "year": 2020,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "2020",
+    "Tabak",
+    "sigaret",
+    "verpakking"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Omroep ZWART en Ongehoord Nederland maken vanaf vandaag deel uit van het Nederlands publiek omroepbestel.",
+   "year": 2022,
+   "title": "Omroep ZWART",
+   "pageTitle": "Omroep ZWART",
+   "source": "https://nl.wikipedia.org/wiki/Omroep_ZWART",
+   "sourceKind": "article",
+   "links": [
+    "2022",
+    "Omroep ZWART",
+    "Ongehoord Nederland"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Kroatië is lid geworden van de Eurozone en het Verdrag van Schengen.",
+   "year": 2023,
+   "title": "Verdrag van Schengen",
+   "pageTitle": "Verdragen van Schengen",
+   "source": "https://nl.wikipedia.org/wiki/Verdragen_van_Schengen",
+   "sourceKind": "article",
+   "links": [
+    "2023",
+    "Kroatië",
+    "Eurozone",
+    "Verdragen van Schengen"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In Nederland is de E-sigaret met smaak vanaf nu verboden.",
+   "year": 2024,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "2024",
+    "Nederland",
+    "E-sigaret"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In Garmisch-Partenkirchen (Duitsland) wint de Sloveense skispringer Anže Lanišek de tweede wedstrijd van de 72ste Vierschansentournee. De Japanner Ryōyū Kobayashi wordt tweede en de Duitse skispringer Andreas Wellinger wordt derde.",
+   "year": 2024,
+   "title": "Garmisch-Partenkirchen",
+   "pageTitle": "Garmisch-Partenkirchen (plaats)",
+   "source": "https://nl.wikipedia.org/wiki/Garmisch-Partenkirchen_(plaats)",
+   "sourceKind": "article",
+   "links": [
+    "2024",
+    "Garmisch-Partenkirchen (plaats)",
+    "Duitsland",
+    "Slovenië"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Tijdens de afgelopen jaarwisseling zijn 2 personen, 46 en 14 jaar oud, om het leven gekomen door vuurwerk in Nederland. Er zijn ook veel meer dronken jongeren in het ziekenhuis beland dan gewoonlijk.",
+   "year": 2025,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "2025",
+    "vuurwerk"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Bij een brand in de bar Le Constellation in Crans-Montana (Zwitserland) vallen veertig doden en meer dan honderd gewonden.",
+   "year": 2026,
+   "title": "een brand in de bar ''Le Constellation''",
+   "pageTitle": "Brand in Le Constellation in Crans-Montana",
+   "source": "https://nl.wikipedia.org/wiki/Brand_in_Le_Constellation_in_Crans-Montana",
+   "sourceKind": "article",
+   "links": [
+    "2026",
+    "Brand in Le Constellation in Crans-Montana",
+    "Crans-Montana",
+    "Zwitserland"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Bulgarije wordt het eenentwintigste lid van de eurozone.",
+   "year": 2026,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/1_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "2026",
+    "Bulgarije",
+    "eurozone"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Opnieuw zijn de prijzen duurder geworden in het openbaar vervoer. De gemiddelde prijsstijging van zo'n 6,5% bij de Nederlandse Spoorwegen is daar een voorbeeld van.",
+   "year": 2026,
+   "title": "openbaar vervoer",
+   "pageTitle": "openbaar vervoer",
+   "source": "https://nl.wikipedia.org/wiki/openbaar_vervoer",
+   "sourceKind": "article",
+   "links": [
+    "2026",
+    "openbaar vervoer",
+    "Nederlandse Spoorwegen"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 1,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De Alemannen steken opnieuw in groten getale de Rijn over en vallen Gallië binnen.",
+   "year": 366,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/2_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "366",
+    "Alemannen",
+    "Rijn",
+    "Gallië"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Het Spaanse leger verovert Granada op de Moren.",
+   "year": 1492,
+   "title": "Granada",
+   "pageTitle": "Koninkrijk Granada",
+   "source": "https://nl.wikipedia.org/wiki/Koninkrijk_Granada",
+   "sourceKind": "article",
+   "links": [
+    "1492",
+    "Koninkrijk Granada",
+    "Moren"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Georgia ondertekent als vierde staat de grondwet van de Verenigde Staten.",
+   "year": 1788,
+   "title": "Georgia",
+   "pageTitle": "Georgia (staat)",
+   "source": "https://nl.wikipedia.org/wiki/Georgia_(staat)",
+   "sourceKind": "article",
+   "links": [
+    "1788",
+    "Georgia (staat)",
+    "grondwet van de Verenigde Staten"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Louis Daguerre neemt de eerste foto van de maan.",
+   "year": 1839,
+   "title": "Louis Daguerre",
+   "pageTitle": "Louis Daguerre",
+   "source": "https://nl.wikipedia.org/wiki/Louis_Daguerre",
+   "sourceKind": "article",
+   "links": [
+    "1839",
+    "Louis Daguerre",
+    "fotografie",
+    "maan"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Pim Mulier schaatst langs de elf Friese steden in een recordtijd van 13 uur.",
+   "year": 1891,
+   "title": "Pim Mulier",
+   "pageTitle": "Pim Mulier",
+   "source": "https://nl.wikipedia.org/wiki/Pim_Mulier",
+   "sourceKind": "article",
+   "links": [
+    "1891",
+    "Pim Mulier"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Russische troepen in Port Arthur capituleren voor de Japanse eenheden. De overgave vindt plaats zonder instemming van het Russische oppercommando.",
+   "year": 1905,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/2_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1905",
+    "Lüshunkou"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Bruno Hauptmann, die ervan verdacht wordt de tweejarige zoon van luchtvaartpionier Charles Lindbergh te hebben gekidnapt en vermoord, staat terecht. Later wordt hij schuldig bevonden en geëxecuteerd.",
+   "year": 1935,
+   "title": "Bruno Hauptmann",
+   "pageTitle": "Bruno Hauptmann",
+   "source": "https://nl.wikipedia.org/wiki/Bruno_Hauptmann",
+   "sourceKind": "article",
+   "links": [
+    "1935",
+    "Bruno Hauptmann",
+    "Charles Lindbergh"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Manilla, de hoofdstad van de Filipijnen, wordt door Japan bezet.",
+   "year": 1942,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/2_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1942",
+    "Manilla",
+    "Filipijnen",
+    "Japan"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De Duitse stad Neurenberg wordt gebombardeerd door de Geallieerden. Negentig procent van de oude stadskern wordt verwoest.",
+   "year": 1945,
+   "title": "Geallieerden",
+   "pageTitle": "Geallieerden (Tweede Wereldoorlog)",
+   "source": "https://nl.wikipedia.org/wiki/Geallieerden_(Tweede_Wereldoorlog)",
+   "sourceKind": "article",
+   "links": [
+    "1945",
+    "Duitsland",
+    "Neurenberg",
+    "Bombardement"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De AOW (Algemene Ouderdomswet) gaat in Nederland in.",
+   "year": 1957,
+   "title": "AOW",
+   "pageTitle": "Algemene Ouderdomswet",
+   "source": "https://nl.wikipedia.org/wiki/Algemene_Ouderdomswet",
+   "sourceKind": "article",
+   "links": [
+    "1957",
+    "Algemene Ouderdomswet"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Senator John F. Kennedy kondigt aan dat hij zich voor de Democratische Partij kandidaat zal stellen voor het presidentschap.",
+   "year": 1960,
+   "title": "John F. Kennedy",
+   "pageTitle": "John F. Kennedy",
+   "source": "https://nl.wikipedia.org/wiki/John_F._Kennedy",
+   "sourceKind": "article",
+   "links": [
+    "1960",
+    "John F. Kennedy"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Eerste uitzending van de Veronica Top 40.",
+   "year": 1965,
+   "title": "Veronica Top 40",
+   "pageTitle": "Nederlandse Top 40",
+   "source": "https://nl.wikipedia.org/wiki/Nederlandse_Top_40",
+   "sourceKind": "article",
+   "links": [
+    "1965",
+    "Nederlandse Top 40"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Voor het eerst wordt reclame uitgezonden op de Nederlandse televisie.",
+   "year": 1967,
+   "title": "televisie",
+   "pageTitle": "televisieprogramma",
+   "source": "https://nl.wikipedia.org/wiki/televisieprogramma",
+   "sourceKind": "article",
+   "links": [
+    "1967",
+    "reclame",
+    "televisieprogramma"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Wanneer in Glasgow tijdens een voetbalwedstrijd een tribune instort, komen 66 toeschouwers om het leven. Zie Ibrox-ramp.",
+   "year": 1971,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/2_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1971",
+    "Glasgow",
+    "Ibrox-ramp"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "President Joseph-Désiré Mobutu van Zaïre begint met zijn Afrikaniseringspolitiek: alle buitenlands klinkende geografische namen en persoonsnamen moeten in inheems klinkende woorden worden gewijzigd.",
+   "year": 1972,
+   "title": "Joseph-Désiré Mobutu",
+   "pageTitle": "Mobutu Sese Seko",
+   "source": "https://nl.wikipedia.org/wiki/Mobutu_Sese_Seko",
+   "sourceKind": "article",
+   "links": [
+    "1972",
+    "Mobutu Sese Seko",
+    "Zaïre"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Het minimumloon in Nederland is vastgesteld als volgt: 1049,10 gulden per maand; 242,10 gulden per week en 48,42 gulden per dag.",
+   "year": 1974,
+   "title": "gulden",
+   "pageTitle": "Nederlandse gulden",
+   "source": "https://nl.wikipedia.org/wiki/Nederlandse_gulden",
+   "sourceKind": "article",
+   "links": [
+    "1974",
+    "minimumloon",
+    "Nederlandse gulden"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Een zware storm trekt over Europa en veroorzaakt veel schade. In Nederland en België vallen elk twee doden.",
+   "year": 1976,
+   "title": "storm",
+   "pageTitle": "Storm van 2 januari 1976",
+   "source": "https://nl.wikipedia.org/wiki/Storm_van_2_januari_1976",
+   "sourceKind": "article",
+   "links": [
+    "1976",
+    "Storm van 2 januari 1976"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Dennis Wilson, drummer van The Beach Boys wordt gearresteerd in Los Angeles op verdenking van wapenbezit.",
+   "year": 1976,
+   "title": "Dennis Wilson",
+   "pageTitle": "Dennis Wilson",
+   "source": "https://nl.wikipedia.org/wiki/Dennis_Wilson",
+   "sourceKind": "article",
+   "links": [
+    "1976",
+    "Dennis Wilson",
+    "The Beach Boys",
+    "Los Angeles"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De Britse politie arresteert de Yorkshire Ripper.",
+   "year": 1981,
+   "title": "Britse",
+   "pageTitle": "Verenigd Koninkrijk",
+   "source": "https://nl.wikipedia.org/wiki/Verenigd_Koninkrijk",
+   "sourceKind": "article",
+   "links": [
+    "1981",
+    "Verenigd Koninkrijk",
+    "Peter Sutcliffe"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Somalische guerrillastrijders bevrijden bij een aanval op de gevangenis in de Keniase stad Mandera in totaal 724 gevangenen. Enkele soldaten worden hierbij gedood.",
+   "year": 1983,
+   "title": "Mandera",
+   "pageTitle": "Mandera (stad)",
+   "source": "https://nl.wikipedia.org/wiki/Mandera_(stad)",
+   "sourceKind": "article",
+   "links": [
+    "1983",
+    "Kenia",
+    "Mandera (stad)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Iran brengt vijf Irakese schepen voor Bandar Khomeini tot zinken.",
+   "year": 1984,
+   "title": "Bandar Khomeini",
+   "pageTitle": "Bandar Khomeini",
+   "source": "https://nl.wikipedia.org/wiki/Bandar_Khomeini",
+   "sourceKind": "article",
+   "links": [
+    "1984",
+    "Bandar Khomeini"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De musical Annie wordt voor de 2377e en laatste keer opgevoerd op Broadway.",
+   "year": 1985,
+   "title": "Broadway",
+   "pageTitle": "Broadway theatre",
+   "source": "https://nl.wikipedia.org/wiki/Broadway_theatre",
+   "sourceKind": "article",
+   "links": [
+    "1985",
+    "Broadway theatre"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Het Nederlandse televisieprogramma De Eerste de Beste met Walter Tiemessen en Tom Blom zendt de eerste rechtstreekse domino-uitzending uit.",
+   "year": 1988,
+   "title": "De Eerste de Beste",
+   "pageTitle": "De Eerste de Beste",
+   "source": "https://nl.wikipedia.org/wiki/De_Eerste_de_Beste",
+   "sourceKind": "article",
+   "links": [
+    "1988",
+    "De Eerste de Beste",
+    "Walter Tiemessen",
+    "Tom Blom (mediapersoon)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Frankrijk stuurt enkele honderden militairen extra naar Tsjaad in verband met de oplaaiende strijd in het Afrikaanse land.",
+   "year": 1992,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/2_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1992",
+    "Frankrijk",
+    "Tsjaad",
+    "Afrika"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Eerste uitzending van Toen was geluk heel gewoon door de KRO.",
+   "year": 1994,
+   "title": "Toen was geluk heel gewoon",
+   "pageTitle": "Toen was geluk heel gewoon (televisieserie)",
+   "source": "https://nl.wikipedia.org/wiki/Toen_was_geluk_heel_gewoon_(televisieserie)",
+   "sourceKind": "article",
+   "links": [
+    "1994",
+    "Toen was geluk heel gewoon (televisieserie)",
+    "KRO"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Juan José Ibarretxe wordt beëdigd tot Baskisch minister-president.",
+   "year": 1999,
+   "title": "Juan José Ibarretxe",
+   "pageTitle": "Juan José Ibarretxe",
+   "source": "https://nl.wikipedia.org/wiki/Juan_Jos%C3%A9_Ibarretxe",
+   "sourceKind": "article",
+   "links": [
+    "1999",
+    "Juan José Ibarretxe",
+    "Baskenland"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Ruimtevaartuig Stardust vliegt langs komeet 81P/Wild en neemt monsters uit de stofwolk (coma) rond de komeet.",
+   "year": 2004,
+   "title": "Stardust",
+   "pageTitle": "Stardust (ruimtevaartuig)",
+   "source": "https://nl.wikipedia.org/wiki/Stardust_(ruimtevaartuig)",
+   "sourceKind": "article",
+   "links": [
+    "2004",
+    "Stardust (ruimtevaartuig)",
+    "81P/Wild",
+    "Coma (astronomie)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In het Beierse Bad Reichenhall stort het dak van een kunstijsbaan in door hevige sneeuwval. Vijftien mensen komen om het leven en ongeveer 35 raken gewond.",
+   "year": 2006,
+   "title": "Bad Reichenhall",
+   "pageTitle": "Bad Reichenhall",
+   "source": "https://nl.wikipedia.org/wiki/Bad_Reichenhall",
+   "sourceKind": "article",
+   "links": [
+    "2006",
+    "Beieren",
+    "Bad Reichenhall",
+    "kunstijsbaan"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De AEX komt voor het eerst sinds mei 2002 boven de 500-puntengrens uit.",
+   "year": 2007,
+   "title": "mei 2002",
+   "pageTitle": "mei 2002",
+   "source": "https://nl.wikipedia.org/wiki/mei_2002",
+   "sourceKind": "article",
+   "links": [
+    "2007",
+    "AEX",
+    "mei 2002"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Voor het eerst wordt 100 Amerikaanse dollar voor een vat olie geboden.",
+   "year": 2008,
+   "title": "Amerikaanse dollar",
+   "pageTitle": "Amerikaanse dollar",
+   "source": "https://nl.wikipedia.org/wiki/Amerikaanse_dollar",
+   "sourceKind": "article",
+   "links": [
+    "2008",
+    "Amerikaanse dollar",
+    "vat (eenheid)",
+    "olie"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Astronomen van de Europese Zuidelijke Sterrenwacht nemen voor het eerst de geboorte van een planeet waar, op 450 lichtjaren van de Aarde.",
+   "year": 2013,
+   "title": "Europese Zuidelijke Sterrenwacht",
+   "pageTitle": "Europese Zuidelijke Sterrenwacht",
+   "source": "https://nl.wikipedia.org/wiki/Europese_Zuidelijke_Sterrenwacht",
+   "sourceKind": "article",
+   "links": [
+    "2013",
+    "Astronoom",
+    "Europese Zuidelijke Sterrenwacht",
+    "planeet"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Saudi-Arabië heeft 47 mensen geëxecuteerd die waren veroordeeld wegens terrorisme. Onder hen was de prominente sjiitische geestelijke Nimr Baqr al-Nimr.",
+   "year": 2016,
+   "title": "Nimr Baqr al-Nimr",
+   "pageTitle": "Nimr al-Nimr",
+   "source": "https://nl.wikipedia.org/wiki/Nimr_al-Nimr",
+   "sourceKind": "article",
+   "links": [
+    "2016",
+    "Saudi-Arabië",
+    "Nimr al-Nimr"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De proloog van de Dakar Rally wordt stilgelegd nadat de auto van de Chinese coureur Guo Meiling op het publiek is ingereden. Daarbij raken zeker tien toeschouwers gewond.",
+   "year": 2016,
+   "title": "Dakar Rally",
+   "pageTitle": "Dakar Rally",
+   "source": "https://nl.wikipedia.org/wiki/Dakar_Rally",
+   "sourceKind": "article",
+   "links": [
+    "2016",
+    "Dakar Rally",
+    "Guo Meiling"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Op NPO Radio 2 start het nieuwe middagprogramma De Wild in de Middag, gepresenteerd door Ruud de Wild met Cielke Sijben en Thijs Maalderink als vaste sidekicks.",
+   "year": 2017,
+   "title": "NPO Radio 2",
+   "pageTitle": "NPO Radio 2",
+   "source": "https://nl.wikipedia.org/wiki/NPO_Radio_2",
+   "sourceKind": "article",
+   "links": [
+    "2017",
+    "NPO Radio 2",
+    "De Wild in de Middag",
+    "Ruud de Wild"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Darter Michael van Gerwen is voor de tweede keer in zijn leven wereldkampioen. Hij verslaat in de finale de Schotse titelverdediger Gary Anderson met 7-3.",
+   "year": 2017,
+   "title": "Michael van Gerwen",
+   "pageTitle": "Michael van Gerwen",
+   "source": "https://nl.wikipedia.org/wiki/Michael_van_Gerwen",
+   "sourceKind": "article",
+   "links": [
+    "2017",
+    "Michael van Gerwen",
+    "PDC World Darts Championship 2017",
+    "Gary Anderson"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Bij een treinongeluk in Denemarken komen acht mensen om het leven en raken zestien gewond.",
+   "year": 2019,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/2_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "2019",
+    "trein",
+    "Denemarken"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Lee Jae-myung, leider van de oppositie in Zuid-Korea, wordt gewond opgenomen in een ziekenhuis na een steekpartij in Busan.",
+   "year": 2024,
+   "title": "Lee Jae-myung",
+   "pageTitle": "Lee Jae-myung",
+   "source": "https://nl.wikipedia.org/wiki/Lee_Jae-myung",
+   "sourceKind": "article",
+   "links": [
+    "2024",
+    "Lee Jae-myung",
+    "Zuid-Korea",
+    "Busan"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 2,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In Rome proberen senatoren in het keizerlijke paleis een staatsgreep te plegen, maar deze wordt door de pretoriaanse garde verijdeld.",
+   "year": 193,
+   "title": "Rome",
+   "pageTitle": "Oude Rome",
+   "source": "https://nl.wikipedia.org/wiki/Oude_Rome",
+   "sourceKind": "article",
+   "links": [
+    "193",
+    "Oude Rome",
+    "Senaat (Rome)",
+    "staatsgreep"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De Brabantse steden sluiten de allereerste Blijde Inkomst met het hertogelijk paar Johanna en Wenceslaus.",
+   "year": 1356,
+   "title": "Blijde Inkomst",
+   "pageTitle": "Blijde Inkomst (1356)",
+   "source": "https://nl.wikipedia.org/wiki/Blijde_Inkomst_(1356)",
+   "sourceKind": "article",
+   "links": [
+    "1356",
+    "Blijde Inkomst (1356)",
+    "Johanna van Brabant",
+    "Wenceslaus I van Luxemburg"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Maarten Luther en zijn volgelingen worden door paus Leo X geëxcommuniceerd met de pauselijke bul Decet Romanum Pontificem.",
+   "year": 1521,
+   "title": "Maarten Luther",
+   "pageTitle": "Maarten Luther",
+   "source": "https://nl.wikipedia.org/wiki/Maarten_Luther",
+   "sourceKind": "article",
+   "links": [
+    "1521",
+    "Maarten Luther",
+    "paus Leo X",
+    "Excommunicatie"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Filips II van Nassau-Wiesbaden wordt opgevolgd door zijn broer Balthasar.",
+   "year": 1566,
+   "title": "Filips II van Nassau-Wiesbaden",
+   "pageTitle": "Filips II van Nassau-Wiesbaden",
+   "source": "https://nl.wikipedia.org/wiki/Filips_II_van_Nassau-Wiesbaden",
+   "sourceKind": "article",
+   "links": [
+    "1566",
+    "Filips II van Nassau-Wiesbaden",
+    "Balthasar van Nassau-Idstein"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De Schouwburg van Van Campen wordt geopend. Op het affiche daarbij staat het treurspel Gijsbrecht van Aemstel van Vondel.",
+   "year": 1638,
+   "title": "Schouwburg van Van Campen",
+   "pageTitle": "Schouwburg van Van Campen",
+   "source": "https://nl.wikipedia.org/wiki/Schouwburg_van_Van_Campen",
+   "sourceKind": "article",
+   "links": [
+    "1638",
+    "Schouwburg van Van Campen",
+    "Joost van den Vondel"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Groot-Brittannië neemt de controle over de Falklandeilanden.",
+   "year": 1833,
+   "title": "Groot-Brittannië",
+   "pageTitle": "Verenigd Koninkrijk",
+   "source": "https://nl.wikipedia.org/wiki/Verenigd_Koninkrijk",
+   "sourceKind": "article",
+   "links": [
+    "1833",
+    "Verenigd Koninkrijk",
+    "Falklandeilanden"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Slag bij Cockpit Point in Prince William County, Virginia (Amerikaanse Burgeroorlog).",
+   "year": 1862,
+   "title": "Slag bij Cockpit Point",
+   "pageTitle": "Slag bij Cockpit Point",
+   "source": "https://nl.wikipedia.org/wiki/Slag_bij_Cockpit_Point",
+   "sourceKind": "article",
+   "links": [
+    "1862",
+    "Slag bij Cockpit Point",
+    "Prince William County"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Ernest Rutherford slaagt erin een atoom te splitsen.",
+   "year": 1919,
+   "title": "Ernest Rutherford",
+   "pageTitle": "Ernest Rutherford",
+   "source": "https://nl.wikipedia.org/wiki/Ernest_Rutherford",
+   "sourceKind": "article",
+   "links": [
+    "1919",
+    "Ernest Rutherford",
+    "atoom"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Benito Mussolini kondigt aan dat hij de dictator wordt van Italië.",
+   "year": 1925,
+   "title": "Benito Mussolini",
+   "pageTitle": "Benito Mussolini",
+   "source": "https://nl.wikipedia.org/wiki/Benito_Mussolini",
+   "sourceKind": "article",
+   "links": [
+    "1925",
+    "Benito Mussolini",
+    "Italië"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Generaal Theodoros Pangalos benoemt zichzelf tot dictator van Griekenland.",
+   "year": 1926,
+   "title": "Theodoros Pangalos",
+   "pageTitle": "Theodoros Pangalos (generaal)",
+   "source": "https://nl.wikipedia.org/wiki/Theodoros_Pangalos_(generaal)",
+   "sourceKind": "article",
+   "links": [
+    "1926",
+    "Theodoros Pangalos (generaal)",
+    "Griekenland"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Oprichting van het ABDA-commando in de Grote Oceaan: een samenvoeging van de Amerikaanse, Britse, Nederlandse en Australische strijdkrachten in Oost-Azië komen onder bevel van generaal Archibald Wavell.",
+   "year": 1942,
+   "title": "ABDA",
+   "pageTitle": "American-British-Dutch-Australian Command",
+   "source": "https://nl.wikipedia.org/wiki/American-British-Dutch-Australian_Command",
+   "sourceKind": "article",
+   "links": [
+    "1942",
+    "American-British-Dutch-Australian Command",
+    "Grote Oceaan",
+    "Oost-Azië"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In Egypte behalen de Wafdisten bij de verkiezingen een grote overwinning. In het parlement verkrijgen zij 225 van de 319 zetels.",
+   "year": 1950,
+   "title": "Egypte",
+   "pageTitle": "Egypte (land)",
+   "source": "https://nl.wikipedia.org/wiki/Egypte_(land)",
+   "sourceKind": "article",
+   "links": [
+    "1950",
+    "Egypte (land)",
+    "Wafdisten",
+    "verkiezing"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Het eerste elektronische horloge, de Hamilton Electric, komt op de markt.",
+   "year": 1957,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/3_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1957",
+    "horloge"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De West-Indische Federatie wordt opgericht.",
+   "year": 1958,
+   "title": "West-Indische Federatie",
+   "pageTitle": "West-Indische Federatie",
+   "source": "https://nl.wikipedia.org/wiki/West-Indische_Federatie",
+   "sourceKind": "article",
+   "links": [
+    "1958",
+    "West-Indische Federatie"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Alaska ratificeert de Grondwet van de Verenigde Staten van Amerika en treedt toe tot de Unie als 49e staat. President Eisenhower beslist bij decreet dat de vlag 7 horizontaal en verticaal verspringende rijen met elk 7 sterren krijgt.",
+   "year": 1959,
+   "title": "Verenigde Staten van Amerika",
+   "pageTitle": "Verenigde Staten",
+   "source": "https://nl.wikipedia.org/wiki/Verenigde_Staten",
+   "sourceKind": "article",
+   "links": [
+    "1959",
+    "Alaska",
+    "Grondwet",
+    "Verenigde Staten"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De Verenigde Staten beëindigt alle diplomatieke relaties met Cuba.",
+   "year": 1961,
+   "title": "Verenigde Staten",
+   "pageTitle": "Verenigde Staten",
+   "source": "https://nl.wikipedia.org/wiki/Verenigde_Staten",
+   "sourceKind": "article",
+   "links": [
+    "1961",
+    "Verenigde Staten",
+    "Cuba (land)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Oprichting van de rooms-katholieke Bisschoppelijke Hiërarchie in Indonesië met zeven aartsbisdommen en 21 bisdommen.",
+   "year": 1961,
+   "title": "rooms-katholieke",
+   "pageTitle": "Rooms-Katholieke Kerk",
+   "source": "https://nl.wikipedia.org/wiki/Rooms-Katholieke_Kerk",
+   "sourceKind": "article",
+   "links": [
+    "1961",
+    "Rooms-Katholieke Kerk",
+    "Bisschoppelijke Hiërarchie",
+    "Indonesië"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Paus Johannes XXIII excommuniceert Fidel Castro.",
+   "year": 1962,
+   "title": "Paus Johannes XXIII",
+   "pageTitle": "Paus Johannes XXIII",
+   "source": "https://nl.wikipedia.org/wiki/Paus_Johannes_XXIII",
+   "sourceKind": "article",
+   "links": [
+    "1962",
+    "Paus Johannes XXIII",
+    "Fidel Castro"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Apple Inc. wordt een officieel geregistreerde bedrijfsvorm. Dit voor meer zekerheid en veiligheid.",
+   "year": 1977,
+   "title": "Apple Inc.",
+   "pageTitle": "Apple Inc.",
+   "source": "https://nl.wikipedia.org/wiki/Apple_Inc.",
+   "sourceKind": "article",
+   "links": [
+    "1977",
+    "Apple Inc."
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "President Habib Bourguiba roept de noodtoestand uit in Tunesië na dagen van ernstige ongeregeldheden vanwege de verdubbeling van de broodprijs.",
+   "year": 1984,
+   "title": "Habib Bourguiba",
+   "pageTitle": "Habib Bourguiba",
+   "source": "https://nl.wikipedia.org/wiki/Habib_Bourguiba",
+   "sourceKind": "article",
+   "links": [
+    "1984",
+    "Habib Bourguiba",
+    "Tunesië"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Ex-dictator van Panama, Manuel Noriega, geeft zich over aan Amerikaanse troepen.",
+   "year": 1990,
+   "title": "Panama",
+   "pageTitle": "Panama (land)",
+   "source": "https://nl.wikipedia.org/wiki/Panama_(land)",
+   "sourceKind": "article",
+   "links": [
+    "1990",
+    "Panama (land)",
+    "Manuel Noriega"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Het regeringsleger van Tsjaad onderneemt in het westen van het land een aanval tegen de opstandelingen van de voormalige president Hissène Habré.",
+   "year": 1992,
+   "title": "Hissène Habré",
+   "pageTitle": "Hissène Habré",
+   "source": "https://nl.wikipedia.org/wiki/Hiss%C3%A8ne_Habr%C3%A9",
+   "sourceKind": "article",
+   "links": [
+    "1992",
+    "Tsjaad",
+    "Hissène Habré"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Bij zware gevechten tussen regeringstroepen en strijders van UNITA in het zuidwesten van Angola vallen enige honderden doden. De strijd concentreert zich in en rondom de stad Lubango.",
+   "year": 1993,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/3_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1993",
+    "UNITA",
+    "Angola",
+    "Lubango"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De eerste uitzending van de soap Onderweg naar Morgen is op de Nederlandse commerciële televisie.",
+   "year": 1994,
+   "title": "Onderweg naar Morgen",
+   "pageTitle": "Onderweg naar Morgen",
+   "source": "https://nl.wikipedia.org/wiki/Onderweg_naar_Morgen",
+   "sourceKind": "article",
+   "links": [
+    "1994",
+    "Onderweg naar Morgen",
+    "Nederland"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Paul van Buitenen, ambtenaar bij de Europese financiële controledienst, wordt door de Europese Commissie geschorst. Hij brengt de Europese commissarissen Édith Cresson en Manuel Marin in opspraak.",
+   "year": 1999,
+   "title": "Paul van Buitenen",
+   "pageTitle": "Paul van Buitenen",
+   "source": "https://nl.wikipedia.org/wiki/Paul_van_Buitenen",
+   "sourceKind": "article",
+   "links": [
+    "1999",
+    "Paul van Buitenen",
+    "Europese Commissie",
+    "Édith Cresson"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De NASA lanceert op Cape Canaveral de onbemande Mars Polar Lander, die op Mars op zoek moet gaan naar water (ijs).",
+   "year": 1999,
+   "title": "NASA",
+   "pageTitle": "National Aeronautics and Space Administration",
+   "source": "https://nl.wikipedia.org/wiki/National_Aeronautics_and_Space_Administration",
+   "sourceKind": "article",
+   "links": [
+    "1999",
+    "National Aeronautics and Space Administration",
+    "Cape Canaveral Air Force Station",
+    "Mars Polar Lander"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Het laatste originele Peanuts-stripverhaal wordt gepubliceerd.",
+   "year": 2000,
+   "title": "stripverhaal",
+   "pageTitle": "stripverhaal",
+   "source": "https://nl.wikipedia.org/wiki/stripverhaal",
+   "sourceKind": "article",
+   "links": [
+    "2000",
+    "Peanuts",
+    "stripverhaal"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "David Dehenauw is voor het eerst als weerman te zien op de Belgische televisiezender VTM.",
+   "year": 2003,
+   "title": "David Dehenauw",
+   "pageTitle": "David Dehenauw",
+   "source": "https://nl.wikipedia.org/wiki/David_Dehenauw",
+   "sourceKind": "article",
+   "links": [
+    "2003",
+    "David Dehenauw",
+    "België",
+    "VTM"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Vlucht 604, een Boeing 737-vlucht van het Egyptische Flash Airlines, stort neer in de Rode Zee, met 148 doden tot gevolg.",
+   "year": 2004,
+   "title": "Vlucht 604",
+   "pageTitle": "Flash Airlines-vlucht 604",
+   "source": "https://nl.wikipedia.org/wiki/Flash_Airlines-vlucht_604",
+   "sourceKind": "article",
+   "links": [
+    "2004",
+    "Flash Airlines-vlucht 604",
+    "Boeing 737",
+    "Egypte (land)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Landing van NASA's Spirit rover op de planeet Mars.",
+   "year": 2004,
+   "title": "NASA's",
+   "pageTitle": "National Aeronautics and Space Administration",
+   "source": "https://nl.wikipedia.org/wiki/National_Aeronautics_and_Space_Administration",
+   "sourceKind": "article",
+   "links": [
+    "2004",
+    "National Aeronautics and Space Administration",
+    "Mars Exploration Rover",
+    "planeet"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De olieprijs komt voor het eerst boven 100 dollar per vat.",
+   "year": 2008,
+   "title": "dollar",
+   "pageTitle": "Amerikaanse dollar",
+   "source": "https://nl.wikipedia.org/wiki/Amerikaanse_dollar",
+   "sourceKind": "article",
+   "links": [
+    "2008",
+    "Amerikaanse dollar"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Het Britse farmaceutisch bedrijf GlaxoSmithKline heeft een vaccin tegen het vogelgriepvirus H5N1 ontwikkeld.",
+   "year": 2008,
+   "title": "Britse",
+   "pageTitle": "Verenigd Koninkrijk",
+   "source": "https://nl.wikipedia.org/wiki/Verenigd_Koninkrijk",
+   "sourceKind": "article",
+   "links": [
+    "2008",
+    "Verenigd Koninkrijk",
+    "farmaceutische industrie",
+    "GlaxoSmithKline"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Barack Obama wint als eerste Afro-Amerikaan de voorverkiezingen in de staat Iowa van Amerikaanse presidentsverkiezingen van 2008.",
+   "year": 2008,
+   "title": "Barack Obama",
+   "pageTitle": "Barack Obama",
+   "source": "https://nl.wikipedia.org/wiki/Barack_Obama",
+   "sourceKind": "article",
+   "links": [
+    "2008",
+    "Barack Obama",
+    "Afro-Amerikanen",
+    "voorverkiezing"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Bij gevechten in de Somalische stad Dhuusa Marreeb vallen zeker 47 doden en honderd gewonden.",
+   "year": 2010,
+   "title": "Dhuusa Marreeb",
+   "pageTitle": "Dhuusa Marreeb",
+   "source": "https://nl.wikipedia.org/wiki/Dhuusa_Marreeb",
+   "sourceKind": "article",
+   "links": [
+    "2010",
+    "Dhuusa Marreeb"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Hery Rajaonarimampianina wint de presidentsverkiezingen op Madagaskar met 53,5 procent van de stemmen.",
+   "year": 2014,
+   "title": "Hery Rajaonarimampianina",
+   "pageTitle": "Hery Rajaonarimampianina",
+   "source": "https://nl.wikipedia.org/wiki/Hery_Rajaonarimampianina",
+   "sourceKind": "article",
+   "links": [
+    "2014",
+    "Hery Rajaonarimampianina",
+    "Madagaskar"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In Nederland gaan naar aanleiding van een westerstorm voor het eerst alle stormvloedkeringen tegelijk dicht.",
+   "year": 2018,
+   "title": "een westerstorm",
+   "pageTitle": "Storm van 3 januari 2018",
+   "source": "https://nl.wikipedia.org/wiki/Storm_van_3_januari_2018",
+   "sourceKind": "article",
+   "links": [
+    "2018",
+    "Nederland",
+    "Storm van 3 januari 2018",
+    "stormvloedkering"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Het Chinese ruimtevaartuig Chang'e 4 landt op de achterkant van de maan.",
+   "year": 2019,
+   "title": "Chang'e 4",
+   "pageTitle": "Chang'e 4",
+   "source": "https://nl.wikipedia.org/wiki/Chang'e_4",
+   "sourceKind": "article",
+   "links": [
+    "2019",
+    "Chang'e 4",
+    "achterkant van de maan"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Bij een luchtaanval van de Verenigde Staten op de luchthaven van de Iraakse hoofdstad Bagdad wordt de Iraanse generaal Qassem Soleimani gedood. Dit leidt tot grote onrust in het Midden-Oosten.",
+   "year": 2020,
+   "title": "Verenigde Staten",
+   "pageTitle": "Verenigde Staten",
+   "source": "https://nl.wikipedia.org/wiki/Verenigde_Staten",
+   "sourceKind": "article",
+   "links": [
+    "2020",
+    "Verenigde Staten",
+    "Irak",
+    "Bagdad"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De eerste aflevering van Beat the Champions wordt uitgezonden.",
+   "year": 2021,
+   "title": "Beat the Champions",
+   "pageTitle": "Beat the Champions",
+   "source": "https://nl.wikipedia.org/wiki/Beat_the_Champions",
+   "sourceKind": "article",
+   "links": [
+    "2021",
+    "Beat the Champions"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Gerwyn Price is de nieuwe wereldkampioen darts en ook de nieuwe nummer 1 van de wereld. “Iceman” wint in de finale van Gary Anderson.",
+   "year": 2021,
+   "title": "Gerwyn Price",
+   "pageTitle": "Gerwyn Price",
+   "source": "https://nl.wikipedia.org/wiki/Gerwyn_Price",
+   "sourceKind": "article",
+   "links": [
+    "2021",
+    "Gerwyn Price",
+    "PDC World Darts Championship 2021",
+    "Gary Anderson"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Peter Wright kroont zichzelf tot wereldkampioen darts door in de finale van het PDC World Darts Championship met 7-5 in sets te winnen van Michael Smith.",
+   "year": 2022,
+   "title": "Peter Wright",
+   "pageTitle": "Peter Wright (darter)",
+   "source": "https://nl.wikipedia.org/wiki/Peter_Wright_(darter)",
+   "sourceKind": "article",
+   "links": [
+    "2022",
+    "Peter Wright (darter)",
+    "darts (sport)",
+    "PDC World Darts Championship 2022"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Michael Smith is na meerdere verloren finales nu wel wereldkampioen darts, hij verslaat Michael van Gerwen met 7-4.",
+   "year": 2023,
+   "title": "Michael Smith",
+   "pageTitle": "Michael Smith (darter)",
+   "source": "https://nl.wikipedia.org/wiki/Michael_Smith_(darter)",
+   "sourceKind": "article",
+   "links": [
+    "2023",
+    "Michael Smith (darter)",
+    "PDC World Darts Championship",
+    "Michael van Gerwen"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Luke Humphries wint voor het eerst het PDC World Darts Championship. Hij verslaat Luke Littler met 7-4 in de finale.",
+   "year": 2024,
+   "title": "Luke Humphries",
+   "pageTitle": "Luke Humphries",
+   "source": "https://nl.wikipedia.org/wiki/Luke_Humphries",
+   "sourceKind": "article",
+   "links": [
+    "2024",
+    "Luke Humphries",
+    "PDC World Darts Championship 2024",
+    "Luke Littler"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In Rotterdam is een 24-jarige man opgepakt die verdacht wordt van het vermoorden van drie mannen. De seriemoordenaar schoot de afgelopen weken willekeurige burgers door het hoofd.",
+   "year": 2025,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/3_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "2025"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Luke Littler wint voor het eerst het PDC World Darts Championship. Hij verslaat Michael van Gerwen met 7-3 in de finale. Als 17-jarige wordt hij de jongste PDC-wereldkampioen ooit.",
+   "year": 2025,
+   "title": "Luke Littler",
+   "pageTitle": "Luke Littler",
+   "source": "https://nl.wikipedia.org/wiki/Luke_Littler",
+   "sourceKind": "article",
+   "links": [
+    "2025",
+    "Luke Littler",
+    "PDC World Darts Championship 2025",
+    "Michael van Gerwen"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 3,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Paus Eutychianus volgt Felix I op als 27ste Paus van Rome.",
+   "year": 275,
+   "title": "Paus Eutychianus",
+   "pageTitle": "Paus Eutychianus",
+   "source": "https://nl.wikipedia.org/wiki/Paus_Eutychianus",
+   "sourceKind": "article",
+   "links": [
+    "275",
+    "Paus Eutychianus",
+    "Paus Felix I",
+    "Paus"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Het V.O.C.-schip De Geldermalsen vergaat met zijn kostbare lading in de Zuid-Chinese zee.",
+   "year": 1752,
+   "title": "Geldermalsen",
+   "pageTitle": "Geldermalsen (schip, 1747)",
+   "source": "https://nl.wikipedia.org/wiki/Geldermalsen_(schip%2C_1747)",
+   "sourceKind": "article",
+   "links": [
+    "1752",
+    "Geldermalsen (schip, 1747)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "James L. Plimpton maakt zijn nieuwe vervoermiddel wereldkundig: de rolschaats. Hij vraagt er meteen octrooi op aan.",
+   "year": 1863,
+   "title": "James L. Plimpton",
+   "pageTitle": "James L. Plimpton",
+   "source": "https://nl.wikipedia.org/wiki/James_L._Plimpton",
+   "sourceKind": "article",
+   "links": [
+    "1863",
+    "James L. Plimpton",
+    "rolschaats",
+    "octrooi"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Oprichting van de Fabian Society, voorloper van de Britse Labour Party.",
+   "year": 1884,
+   "title": "Fabian Society",
+   "pageTitle": "Fabian Society",
+   "source": "https://nl.wikipedia.org/wiki/Fabian_Society",
+   "sourceKind": "article",
+   "links": [
+    "1884",
+    "Fabian Society",
+    "Labour Party (Verenigd Koninkrijk)"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Utah ratificeert de Grondwet van de Verenigde Staten en treedt toe tot de Unie als 45e staat.",
+   "year": 1896,
+   "title": "Verenigde Staten",
+   "pageTitle": "Verenigde Staten",
+   "source": "https://nl.wikipedia.org/wiki/Verenigde_Staten",
+   "sourceKind": "article",
+   "links": [
+    "1896",
+    "Utah",
+    "Grondwet",
+    "Verenigde Staten"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In Duitsland verschijnt de eerste editie van weekblad Der Spiegel.",
+   "year": 1947,
+   "title": "Der Spiegel",
+   "pageTitle": "Der Spiegel",
+   "source": "https://nl.wikipedia.org/wiki/Der_Spiegel",
+   "sourceKind": "article",
+   "links": [
+    "1947",
+    "Der Spiegel"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De regering van Pakistan erkent de Chinese Volksrepubliek van Mao Zedong.",
+   "year": 1950,
+   "title": "Chinese Volksrepubliek",
+   "pageTitle": "Volksrepubliek China",
+   "source": "https://nl.wikipedia.org/wiki/Volksrepubliek_China",
+   "sourceKind": "article",
+   "links": [
+    "1950",
+    "Pakistan",
+    "Volksrepubliek China",
+    "Mao Zedong"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "China en Noord-Korea nemen de Zuid-Koreaanse hoofdstad Seoel in.",
+   "year": 1951,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/4_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1951",
+    "China",
+    "Noord-Korea",
+    "Seoel"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Elvis Presley wordt goedgekeurd voor militaire dienst.",
+   "year": 1957,
+   "title": "Elvis Presley",
+   "pageTitle": "Elvis Presley",
+   "source": "https://nl.wikipedia.org/wiki/Elvis_Presley",
+   "sourceKind": "article",
+   "links": [
+    "1957",
+    "Elvis Presley"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Spoetnik 1 valt na 92 dagen in de ruimte terug op aarde.",
+   "year": 1958,
+   "title": "Spoetnik 1",
+   "pageTitle": "Spoetnik 1",
+   "source": "https://nl.wikipedia.org/wiki/Spoetnik_1",
+   "sourceKind": "article",
+   "links": [
+    "1958",
+    "Spoetnik 1"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Verdrag tot oprichting van de Europese Vrijhandelsassociatie (EVA) getekend te Stockholm.",
+   "year": 1960,
+   "title": "Europese Vrijhandelsassociatie",
+   "pageTitle": "Europese Vrijhandelsassociatie",
+   "source": "https://nl.wikipedia.org/wiki/Europese_Vrijhandelsassociatie",
+   "sourceKind": "article",
+   "links": [
+    "1960",
+    "Europese Vrijhandelsassociatie",
+    "Stockholm"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "In het tv-programma Zo is het toevallig ook nog eens een keer wordt het onderdeel Beeldreligie uitgezonden. Met bijbelteksten wordt de verslaafde beeldbuiskijker een spiegel voorgehouden.",
+   "year": 1964,
+   "title": "Zo is het toevallig ook nog eens een keer",
+   "pageTitle": "Zo is het toevallig ook nog eens een keer",
+   "source": "https://nl.wikipedia.org/wiki/Zo_is_het_toevallig_ook_nog_eens_een_keer",
+   "sourceKind": "article",
+   "links": [
+    "1964",
+    "Zo is het toevallig ook nog eens een keer",
+    "Bijbel (christendom)",
+    "Verslaving"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De Amerikaanse ruimtevaartorganisatie NASA annuleert de voorgenomen Apollo 20 missie naar de maan.",
+   "year": 1970,
+   "title": "Amerikaanse",
+   "pageTitle": "Verenigde Staten",
+   "source": "https://nl.wikipedia.org/wiki/Verenigde_Staten",
+   "sourceKind": "article",
+   "links": [
+    "1970",
+    "Verenigde Staten",
+    "National Aeronautics and Space Administration",
+    "Apolloprogramma"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De eerste aflevering van Sesamstraat wordt uitgezonden.",
+   "year": 1976,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/4_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "1976",
+    "Sesamstraat"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De militaire machthebbers in Ghana arresteren de afgezette president Hilla Limann.",
+   "year": 1982,
+   "title": "Hilla Limann",
+   "pageTitle": "Hilla Limann",
+   "source": "https://nl.wikipedia.org/wiki/Hilla_Limann",
+   "sourceKind": "article",
+   "links": [
+    "1982",
+    "Ghana",
+    "Hilla Limann"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "IJsland devalueert de kroon met 9 procent.",
+   "year": 1983,
+   "title": "kroon",
+   "pageTitle": "IJslandse kroon",
+   "source": "https://nl.wikipedia.org/wiki/IJslandse_kroon",
+   "sourceKind": "article",
+   "links": [
+    "1983",
+    "IJsland",
+    "IJslandse kroon"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De 15-jarige prins Makhosetive van Swaziland wordt door de stamoudsten gekozen tot de nieuwe koning als opvolger van de in augustus 1982 overleden koning Subhuza. Tot zijn meerderjarigheid regeert de koningin-moeder.",
+   "year": 1983,
+   "title": "Makhosetive",
+   "pageTitle": "Mswati III",
+   "source": "https://nl.wikipedia.org/wiki/Mswati_III",
+   "sourceKind": "article",
+   "links": [
+    "1983",
+    "Mswati III",
+    "Swaziland"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Zes Peruviaanse politiemannen worden gedood door rebellen van de maoïstische guerrillabeweging Lichtend Pad.",
+   "year": 1991,
+   "title": "Lichtend Pad",
+   "pageTitle": "Lichtend Pad",
+   "source": "https://nl.wikipedia.org/wiki/Lichtend_Pad",
+   "sourceKind": "article",
+   "links": [
+    "1991",
+    "Peru",
+    "Lichtend Pad"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De vroegere president van Litouwen, Vytautas Landsbergis, trekt zich terug als kandidaat voor de presidentsverkiezingen van 14 februari.",
+   "year": 1993,
+   "title": "Vytautas Landsbergis",
+   "pageTitle": "Vytautas Landsbergis",
+   "source": "https://nl.wikipedia.org/wiki/Vytautas_Landsbergis",
+   "sourceKind": "article",
+   "links": [
+    "1993",
+    "Litouwen",
+    "Vytautas Landsbergis"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "General Motors introduceert een elektrische auto, de EV1.",
+   "year": 1996,
+   "title": "General Motors",
+   "pageTitle": "General Motors",
+   "source": "https://nl.wikipedia.org/wiki/General_Motors",
+   "sourceKind": "article",
+   "links": [
+    "1996",
+    "General Motors",
+    "elektrische auto"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Henk Angenent wint de 15e Elfstedentocht. Klasina Seinstra wint de vrouwenwedstrijd.",
+   "year": 1997,
+   "title": "Henk Angenent",
+   "pageTitle": "Henk Angenent (schaatser)",
+   "source": "https://nl.wikipedia.org/wiki/Henk_Angenent_(schaatser)",
+   "sourceKind": "article",
+   "links": [
+    "1997",
+    "Henk Angenent (schaatser)",
+    "Vijftiende Elfstedentocht",
+    "Klasina Seinstra"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Het spel RuneScape wordt gelanceerd door Jagex.",
+   "year": 2001,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/4_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "2001",
+    "RuneScape",
+    "Jagex"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Bij presidentsverkiezingen in Georgië wordt Micheil Saakasjvili met ruim 96% van de stemmen gekozen als president, nadat Edoeard Sjevardnadze op 23 november 2003 af moest treden als gevolg van de Rozenrevolutie.",
+   "year": 2004,
+   "title": "presidentsverkiezingen",
+   "pageTitle": "Georgische presidentsverkiezingen 2004",
+   "source": "https://nl.wikipedia.org/wiki/Georgische_presidentsverkiezingen_2004",
+   "sourceKind": "article",
+   "links": [
+    "2004",
+    "Georgische presidentsverkiezingen 2004",
+    "Georgië",
+    "Micheil Saakasjvili"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De wedstrijdorganisatie van de Dakar-rally maakt bekend dat de Dakar-rally editie 2008 niet doorgaat. Dit is de eerste keer in de geschiedenis van de wedstrijd dat deze niet doorgaat.",
+   "year": 2008,
+   "title": "Dakar-rally editie 2008",
+   "pageTitle": "Dakar-rally 2008",
+   "source": "https://nl.wikipedia.org/wiki/Dakar-rally_2008",
+   "sourceKind": "article",
+   "links": [
+    "2008",
+    "Dakar-rally",
+    "Dakar-rally 2008"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De Burj Khalifa in Dubai, met 828 meter het hoogste gebouw ter wereld, wordt geopend.",
+   "year": 2010,
+   "title": "Burj Khalifa",
+   "pageTitle": "Burj Khalifa",
+   "source": "https://nl.wikipedia.org/wiki/Burj_Khalifa",
+   "sourceKind": "article",
+   "links": [
+    "2010",
+    "Burj Khalifa",
+    "Dubai (stad)",
+    "Lijst van hoogste gebouwen ter wereld"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Het Amerikaanse automerk Mercury wordt door eigenaar Ford Motor Company opgeheven.",
+   "year": 2011,
+   "title": "Mercury",
+   "pageTitle": "Mercury (automerk)",
+   "source": "https://nl.wikipedia.org/wiki/Mercury_(automerk)",
+   "sourceKind": "article",
+   "links": [
+    "2011",
+    "Mercury (automerk)",
+    "Ford Motor Company"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "President Nicolás Maduro van Venezuela benoemt gouverneur Tareck El Aissami van de staat Aragua tot zijn vicepresident.",
+   "year": 2017,
+   "title": "Nicolás Maduro",
+   "pageTitle": "Nicolás Maduro",
+   "source": "https://nl.wikipedia.org/wiki/Nicol%C3%A1s_Maduro",
+   "sourceKind": "article",
+   "links": [
+    "2017",
+    "Nicolás Maduro",
+    "Venezuela",
+    "Tareck El Aissami"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Bij een brand in een escaperoom in de Poolse stad Koszalin vallen vijf doden (van vijftien jaar oud) en een gewonde. De brand is veroorzaakt door een gaslek.",
+   "year": 2019,
+   "title": null,
+   "pageTitle": null,
+   "source": "https://nl.wikipedia.org/wiki/4_januari",
+   "sourceKind": "datepage",
+   "links": [
+    "2019",
+    "escaperoom",
+    "Polen",
+    "Koszalin"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "Een brand in een ziekenhuis in Uelzen (Duitsland) eist vijf doden en 21 gewonden.",
+   "year": 2024,
+   "title": "Uelzen",
+   "pageTitle": "Uelzen (stad)",
+   "source": "https://nl.wikipedia.org/wiki/Uelzen_(stad)",
+   "sourceKind": "article",
+   "links": [
+    "2024",
+    "Uelzen (stad)",
+    "Duitsland"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  },
+  {
+   "text": "De Nederlandse veldrijdster Fem van Empel wint de Duinencross in Koksijde (België) bij de vrouwen. Lucinda Brand wordt tweede en Ceylin del Carmen Alvarado finisht als derde en maakt daarmee het geheel Nederlandse erepodium compleet.",
+   "year": 2024,
+   "title": "Fem van Empel",
+   "pageTitle": "Fem van Empel",
+   "source": "https://nl.wikipedia.org/wiki/Fem_van_Empel",
+   "sourceKind": "article",
+   "links": [
+    "2024",
+    "Nederland",
+    "Fem van Empel",
+    "Duinencross"
+   ],
+   "section": null,
+   "month": 1,
+   "day": 4,
+   "lang": "nl",
+   "origin": "datepage"
+  }
+ ]
+}

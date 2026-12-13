@@ -20,6 +20,9 @@ module.exports = NodeHelper.create({
 		this.lastFetchDate = null;
 		this.lastFetchAt = 0;
 		this.watchTimer = null;
+		// nl.wikipedia has no onthisday feed; flag it after the first 404 so the
+		// helper stops trying and uses the day-tagged dataset instead.
+		this.feedUnsupported = false;
 	},
 
 	socketNotificationReceived: function (notification, payload) {
@@ -49,20 +52,33 @@ module.exports = NodeHelper.create({
 
 		const curated = poolLib.loadCurated(lang);
 		const now = new Date();
+		const toneOptions = {
+			tone: cfg.tone || "family",
+			extraWords: cfg.toneBlocklist || [],
+			blockedSections: cfg.blockedSections,
+		};
 
-		const filteredCurated = toneLib.applyTone(curated.facts, {
-			tone: cfg.tone || "family",
-			extraWords: cfg.toneBlocklist || [],
-		});
-		const filteredLive = toneLib.applyTone(this.liveFacts, {
-			tone: cfg.tone || "family",
-			extraWords: cfg.toneBlocklist || [],
-		});
+		const filteredCurated = toneLib.applyTone(curated.facts, toneOptions);
+
+		// Today's facts: prefer the live feed, otherwise take the day-tagged facts
+		// out of the dataset. That is what makes Dutch work at all — nl.wikipedia
+		// has no onthisday feed, but its date pages carry the month/day already.
+		let todayFacts = toneLib.applyTone(this.liveFacts, toneOptions);
+		let todayOrigin = this.liveOrigin;
+		if (!todayFacts.length) {
+			const month = now.getMonth() + 1;
+			const day = now.getDate();
+			const fromDataset = curated.facts.filter((f) => f.month === month && f.day === day);
+			if (fromDataset.length) {
+				todayFacts = toneLib.applyTone(fromDataset, toneOptions);
+				todayOrigin = "dataset-today";
+			}
+		}
 
 		const batch = poolLib.composePool({
 			source: source,
 			curated: filteredCurated,
-			live: filteredLive,
+			live: todayFacts,
 			batchSize: cfg.batchSize || 400,
 			maxLength: cfg.maxLength || 220,
 			todayOnly: !!cfg.todayOnly,
@@ -73,10 +89,10 @@ module.exports = NodeHelper.create({
 		this.sendSocketNotification("SF_FACTS", {
 			facts: batch,
 			stats: {
-				total: filteredCurated.length + filteredLive.length,
+				total: filteredCurated.length + todayFacts.length,
 				sent: batch.length,
-				live: filteredLive.length,
-				liveOrigin: this.liveOrigin,
+				live: todayFacts.length,
+				liveOrigin: todayOrigin,
 				curated: filteredCurated.length,
 				dataset: curated.file ? path.basename(curated.file) : null,
 				lang: lang,
@@ -88,7 +104,7 @@ module.exports = NodeHelper.create({
 		Log.info(
 			`[MMM-SourcedFacts] ${batch.length} feiten naar de frontend ` +
 				`(dataset ${filteredCurated.length}${curated.file ? " uit " + path.basename(curated.file) : ""}, ` +
-				`vandaag ${filteredLive.length} via ${this.liveOrigin})`
+				`vandaag ${todayFacts.length} via ${todayOrigin})`
 		);
 	},
 
@@ -97,6 +113,7 @@ module.exports = NodeHelper.create({
 		const cfg = this.config || {};
 		const lang = cfg.lang || "en";
 		if ((cfg.source || "hybrid") === "cached") return;
+		if (this.feedUnsupported) return;
 
 		const todayKey = feed.todayKey();
 		const haveToday = this.lastFetchDate === todayKey && this.liveOrigin === "network";
@@ -109,6 +126,14 @@ module.exports = NodeHelper.create({
 		feed
 			.getToday(__dirname, lang, { force: !haveToday })
 			.then(function (result) {
+				if (result && (result.error === "http-404" || result.error === "http-403")) {
+					self.feedUnsupported = true;
+					Log.info(
+						`[MMM-SourcedFacts] geen live feed voor '${lang}' (${result.error}); ` +
+							"de datum-feiten uit de dataset worden gebruikt"
+					);
+					return;
+				}
 				if (!result || !result.facts || !result.facts.length) {
 					Log.warn(
 						`[MMM-SourcedFacts] geen feed (${result && result.error ? result.error : "leeg"}); huidige set blijft staan`
@@ -125,7 +150,7 @@ module.exports = NodeHelper.create({
 			});
 	},
 
-	/** A mirror can run for weeks: pick up the new day's feed after midnight. */
+	/** A mirror can run for weeks: pick up the new day's facts after midnight. */
 	watchDayChange: function () {
 		if (this.watchTimer) return;
 		const self = this;
@@ -133,6 +158,7 @@ module.exports = NodeHelper.create({
 			const todayKey = feed.todayKey();
 			if (self.lastFetchDate && self.lastFetchDate !== todayKey) {
 				Log.info("[MMM-SourcedFacts] nieuwe dag, feed verversen");
+				self.feedUnsupported = false;
 				self.refresh(true);
 			}
 		}, 15 * 60 * 1000);

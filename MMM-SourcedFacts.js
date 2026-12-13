@@ -27,6 +27,8 @@ Module.register("MMM-SourcedFacts", {
 		tone: "family",
 		// extra words to block, on top of the built-in list
 		toneBlocklist: [],
+		// Dutch date-page sections to skip entirely for tone 'family'
+		blockedSections: null,
 		// how many facts the helper sends per refresh
 		batchSize: 400,
 		// CSS max width of the text block
@@ -72,6 +74,7 @@ Module.register("MMM-SourcedFacts", {
 			batchSize: this.config.batchSize,
 			tone: this.config.tone,
 			toneBlocklist: this.config.toneBlocklist,
+			blockedSections: this.config.blockedSections,
 		});
 	},
 

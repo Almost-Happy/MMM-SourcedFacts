@@ -15,8 +15,9 @@ const pool = require("../lib/pool");
 const tone = require("../lib/tone");
 
 const out = process.argv[2] || path.join(__dirname, "..", "cache", "preview.html");
-const curated = pool.loadCurated("en");
-const facts = pool.sample(tone.applyTone(curated.facts, { tone: "family" }), 12);
+const lang = (process.argv[3] || "nl").toLowerCase();
+const curated = pool.loadCurated(lang);
+const facts = pool.sample(tone.applyTone(curated.facts, { tone: process.env.TONE || "family" }), 12);
 
 const moduleJs = fs.readFileSync(path.join(__dirname, "..", "MMM-SourcedFacts.js"), "utf8");
 const moduleCss = fs.readFileSync(path.join(__dirname, "..", "MMM-SourcedFacts.css"), "utf8");

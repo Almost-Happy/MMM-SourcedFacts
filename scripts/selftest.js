@@ -9,6 +9,7 @@
 const assert = require("assert");
 const pool = require("../lib/pool");
 const tone = require("../lib/tone");
+const nlwiki = require("../lib/nlwiki");
 
 let checks = 0;
 function ok(label, condition) {
@@ -82,5 +83,39 @@ const dataset = pool.loadCurated("en");
 ok("bundled dataset loads", dataset.facts.length > 1000);
 ok("every bundled fact has a wikipedia source", dataset.facts.every((f) => /^https:\/\/[a-z.]+wikipedia\.org\/wiki\//.test(f.source)));
 ok("every bundled fact has a year", dataset.facts.every((f) => typeof f.year === "number"));
+
+console.log("nlwiki.factsFromDatePage");
+const nlFixture = `== Gebeurtenissen ==
+* {{Kopje dag algemeen}}
+** [[1795]] - Een [[meteoriet]] treft [[Wold Newton (East Riding of Yorkshire)|Wold Newton]] in het Engelse [[Yorkshire (hoofdbetekenis)|Yorkshire]].<ref>{{Citeer web|url=https://example.org}}</ref>
+** [[1959]] - [[Mies Bouwman]] presenteert de allereerste [[inzamelingsactie]] op [[televisie]] in [[Nederland (hoofdbetekenis)|Nederland]].
+* {{Kopje dag oorlog}}
+** [[1944]] - Er vallen [[doden]] bij een groot [[offensief]] in het oosten.
+`;
+const nlFacts = nlwiki.factsFromDatePage(nlFixture, 12, 13, "nl");
+ok("parses both subsections", nlFacts.length === 3);
+ok("keeps the year", nlFacts[0].year === 1795);
+ok("strips refs and templates", !/Citeer web|<ref|url=|example\.org/.test(nlFacts[0].text));
+ok("unwraps piped links", nlFacts[0].text.includes("Wold Newton") && !nlFacts[0].text.includes("[["));
+ok("tags the section", nlFacts[0].section === "algemeen" && nlFacts[2].section === "oorlog");
+ok("prefers the disambiguated article as source", nlFacts[0].source.includes("Wold_Newton") && nlFacts[0].sourceKind === "article");
+ok("tags month and day", nlFacts[0].month === 12 && nlFacts[0].day === 13);
+ok(
+	"tone family drops whole war sections",
+	tone.applyTone(nlFacts, { tone: "family" }).length === 2
+);
+
+console.log("pool.loadCurated (nl)");
+const nlDataset = pool.loadCurated("nl");
+if (nlDataset.facts.length) {
+	ok("Dutch dataset loads", nlDataset.facts.length > 100);
+	ok(
+		"every Dutch fact has a wikipedia source",
+		nlDataset.facts.every((f) => /^https:\/\/nl\.wikipedia\.org\/wiki\//.test(f.source))
+	);
+	ok("every Dutch fact has month and day", nlDataset.facts.every((f) => f.month >= 1 && f.month <= 12 && f.day >= 1 && f.day <= 31));
+} else {
+	console.log("  (Dutch dataset nog niet geharvest — node scripts/harvest-nl.js)");
+}
 
 console.log(`\n${checks} checks passed`);
