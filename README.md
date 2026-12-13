@@ -134,9 +134,9 @@ node scripts/preview.js out.html nl  # standalone HTML preview, no mirror needed
 - **Code**: MIT (see `LICENSE`).
 - **Dataset** (`facts/*.json`) and the facts shown at runtime: derived from
   Wikipedia / Wikimedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-  That is why the module shows the article name under every fact and why the
-  dataset files keep the source URL per entry — keep that attribution if you
-  redistribute the data.
+  GitHub will report the repository as "MIT" because `LICENSE` covers the code;
+  the data carries its own licence, so keep the per-entry source URLs and the
+  on-screen attribution when you redistribute it.
 - Inspired by [MMM-Facts](https://github.com/alanshen111/MMM-Facts) by Alan Shen.
 
 ## Known limits

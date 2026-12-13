@@ -19,7 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-The bundled dataset in facts/*.json contains text derived from Wikipedia and
-Wikimedia, which is licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
-Keep the per-entry source URLs and the on-screen attribution when redistributing.
