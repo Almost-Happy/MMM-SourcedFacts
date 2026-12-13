@@ -28,6 +28,13 @@ module.exports = NodeHelper.create({
 	socketNotificationReceived: function (notification, payload) {
 		if (notification !== "SF_REQUEST") return;
 		this.config = payload || {};
+		// A wiki without an onthisday feed (nl) is remembered from a previous run,
+		// so a fresh boot does not repeat a request that 404s or times out.
+		const lang = this.config.lang || "en";
+		if (!this.feedUnsupported && feed.hasNoFeed(__dirname, lang)) {
+			this.feedUnsupported = true;
+			Log.info(`[MMM-SourcedFacts] '${lang}' heeft geen live feed (eerder vastgesteld); dataset-datumfeiten worden gebruikt`);
+		}
 		// Answer from disk first: the mirror must never wait on the network.
 		this.serve();
 		this.refresh(false);
@@ -128,6 +135,7 @@ module.exports = NodeHelper.create({
 			.then(function (result) {
 				if (result && (result.error === "http-404" || result.error === "http-403")) {
 					self.feedUnsupported = true;
+					feed.markNoFeed(__dirname, lang, result.error);
 					Log.info(
 						`[MMM-SourcedFacts] geen live feed voor '${lang}' (${result.error}); ` +
 							"de datum-feiten uit de dataset worden gebruikt"
