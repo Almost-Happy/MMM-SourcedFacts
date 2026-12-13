@@ -104,6 +104,7 @@ node scripts/harvest.js en de fr
 node scripts/reclean.js  # re-apply text cleaning rules without refetching
 npm run validate         # integrity of the English dataset
 npm run validate:nl -- --check-urls 25   # + live HTTP 200 check on 25 sources
+npm run verify-sources -- nl   # red links -> fall back to the date page (run after harvest:nl)
 npm test                 # offline logic tests (pool, tone, nlwiki parser, datasets)
 node scripts/livecheck.js en   # end-to-end: feed -> batch, prints samples
 node scripts/preview.js out.html nl  # standalone HTML preview, no mirror needed

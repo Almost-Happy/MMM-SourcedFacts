@@ -9,6 +9,7 @@
     "reclean": "node scripts/reclean.js",
     "validate": "node scripts/validate.js",
     "validate:nl": "node scripts/validate.js nl",
+    "verify-sources": "node scripts/verify-sources.js",
     "livecheck": "node scripts/livecheck.js",
     "preview": "node scripts/preview.js",
     "test": "node scripts/selftest.js",
