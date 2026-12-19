@@ -17,8 +17,21 @@ Module.register("MMM-SourcedFacts", {
 		source: "hybrid",
 		// feed language; Wikimedia's onthisday feed has no 'nl'
 		lang: "en",
-		// only show facts tagged with today's month/day
+		// which calendar days may a fact come from:
+		//   "day"        = same date, any year   -> every 19 December
+		//   "dayOfMonth" = same day number       -> every 19th
+		//   "month"      = whole current month   -> all of December
+		//   "any"        = no date filter        -> the whole year
+		dateScope: "day",
+		// deprecated: true = dateScope "day", false = dateScope "any"
 		todayOnly: false,
+		// only facts from these categories (empty = all); nl dataset only
+		// e.g. ["sport", "muziek"] or "sport,muziek"
+		categories: [],
+		// categories to leave out on top of those
+		excludeCategories: [],
+		// append the category to the source line
+		showCategory: false,
 		// show "Wikipedia · Article" under every fact
 		showSource: true,
 		// drop facts longer than this many characters (0 = no limit)
@@ -69,7 +82,10 @@ Module.register("MMM-SourcedFacts", {
 		this.sendSocketNotification("SF_REQUEST", {
 			source: this.config.source,
 			lang: this.config.lang,
+			dateScope: this.config.dateScope,
 			todayOnly: this.config.todayOnly,
+			categories: this.config.categories,
+			excludeCategories: this.config.excludeCategories,
 			maxLength: this.config.maxLength,
 			batchSize: this.config.batchSize,
 			tone: this.config.tone,
@@ -84,8 +100,19 @@ Module.register("MMM-SourcedFacts", {
 		this.facts = payload.facts;
 
 		if (!this.facts.length) {
+			var stats = payload.stats || {};
+			var scopeText = {
+				day: "deze datum",
+				dayOfMonth: "deze dag van de maand",
+				month: "deze maand",
+				any: "het hele jaar",
+			}[payload.stats && payload.stats.scope];
 			this.current = {
-				text: "Geen feiten beschikbaar. Controleer facts/ of de netwerkverbinding.",
+				text:
+					"Geen feiten voor " +
+					(scopeText || "deze instelling") +
+					(stats.categories && stats.categories.length ? " in de rubriek(en) " + stats.categories.join(", ") : "") +
+					". Ruim het filter op of zie de helper-log.",
 				source: "",
 			};
 			this.updateDom(this.config.fadeSpeed * 1000);
@@ -124,7 +151,9 @@ Module.register("MMM-SourcedFacts", {
 
 	sourceLabel: function (fact) {
 		if (!fact || !fact.source) return "";
-		return "Wikipedia · " + (fact.title || fact.pageTitle || "bron");
+		var label = "Wikipedia · " + (fact.title || fact.pageTitle || "bron");
+		if (this.config.showCategory && fact.section) label += " · " + fact.section;
+		return label;
 	},
 
 	getDom: function () {

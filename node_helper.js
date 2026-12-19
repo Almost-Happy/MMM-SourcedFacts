@@ -12,6 +12,29 @@ const poolLib = require("./lib/pool");
 const feed = require("./lib/feed");
 const toneLib = require("./lib/tone");
 
+/** Short, log-friendly name for the active date scope. */
+const MONTH_NAMES = [
+	"januari",
+	"februari",
+	"maart",
+	"april",
+	"mei",
+	"juni",
+	"juli",
+	"augustus",
+	"september",
+	"oktober",
+	"november",
+	"december",
+];
+
+function describeScope(scope, month, day) {
+	if (scope === "dayOfMonth") return `elke ${day}e`;
+	if (scope === "month") return `maand ${MONTH_NAMES[month - 1] || month}`;
+	if (scope === "any") return "hele jaar";
+	return "vandaag";
+}
+
 module.exports = NodeHelper.create({
 	start: function () {
 		this.config = null;
@@ -20,6 +43,7 @@ module.exports = NodeHelper.create({
 		this.lastFetchDate = null;
 		this.lastFetchAt = 0;
 		this.watchTimer = null;
+		this.categoryWarningShown = false;
 		// nl.wikipedia has no onthisday feed; flag it after the first 404 so the
 		// helper stops trying and uses the day-tagged dataset instead.
 		this.feedUnsupported = false;
@@ -46,6 +70,17 @@ module.exports = NodeHelper.create({
 		const cfg = this.config || {};
 		const lang = cfg.lang || "en";
 		const source = cfg.source || "hybrid";
+		const now = new Date();
+		const month = now.getMonth() + 1;
+		const day = now.getDate();
+
+		if (typeof cfg.dateScope === "string" && cfg.dateScope.trim() && !poolLib.isKnownScope(cfg.dateScope)) {
+			Log.warn(
+				`[MMM-SourcedFacts] onbekende dateScope '${cfg.dateScope}'; 'day' wordt gebruikt ` +
+					"(kies day | dayOfMonth | month | any)"
+			);
+		}
+		const scope = poolLib.normalizeDateScope(cfg.dateScope, cfg.todayOnly);
 
 		// Pick up a cache written by an earlier run of this helper.
 		if (!this.liveFacts.length && source !== "cached") {
@@ -58,61 +93,119 @@ module.exports = NodeHelper.create({
 		}
 
 		const curated = poolLib.loadCurated(lang);
-		const now = new Date();
 		const toneOptions = {
 			tone: cfg.tone || "family",
 			extraWords: cfg.toneBlocklist || [],
 			blockedSections: cfg.blockedSections,
 		};
+		const categories = this.resolveCategories(curated.facts, cfg);
+		const filterOptions = {
+			scope: scope,
+			month: month,
+			day: day,
+			maxLength: cfg.maxLength || 220,
+			categories: categories.include,
+			excludeCategories: categories.exclude,
+		};
 
-		const filteredCurated = toneLib.applyTone(curated.facts, toneOptions);
+		const filteredCurated = poolLib.filterFacts(toneLib.applyTone(curated.facts, toneOptions), filterOptions);
 
-		// Today's facts: prefer the live feed, otherwise take the day-tagged facts
-		// out of the dataset. That is what makes Dutch work at all — nl.wikipedia
-		// has no onthisday feed, but its date pages carry the month/day already.
-		let todayFacts = toneLib.applyTone(this.liveFacts, toneOptions);
-		let todayOrigin = this.liveOrigin;
-		if (!todayFacts.length) {
-			const month = now.getMonth() + 1;
-			const day = now.getDate();
-			const fromDataset = curated.facts.filter((f) => f.month === month && f.day === day);
-			if (fromDataset.length) {
-				todayFacts = toneLib.applyTone(fromDataset, toneOptions);
-				todayOrigin = "dataset-today";
-			}
+		// In-scope facts: the live feed first (that is literally "today"), then the
+		// same scope out of the bundled dataset. The dataset path is what makes
+		// Dutch work at all — nl.wikipedia has no onthisday feed, but its date pages
+		// carry month/day (and a section per entry, which the category filter uses).
+		let scoped = poolLib.filterFacts(toneLib.applyTone(this.liveFacts, toneOptions), filterOptions);
+		let scopedOrigin = this.liveOrigin;
+		if (!scoped.length && scope !== "any") {
+			scoped = filteredCurated;
+			scopedOrigin = scope === "day" ? "dataset-today" : "dataset-scope";
 		}
 
 		const batch = poolLib.composePool({
 			source: source,
 			curated: filteredCurated,
-			live: todayFacts,
+			live: scoped,
 			batchSize: cfg.batchSize || 400,
 			maxLength: cfg.maxLength || 220,
+			scope: scope,
+			month: month,
+			day: day,
 			todayOnly: !!cfg.todayOnly,
-			month: now.getMonth() + 1,
-			day: now.getDate(),
+			categories: categories.include,
+			excludeCategories: categories.exclude,
 		});
+
+		const scopeLabel = describeScope(scope, month, day);
 
 		this.sendSocketNotification("SF_FACTS", {
 			facts: batch,
 			stats: {
-				total: filteredCurated.length + todayFacts.length,
+				total: filteredCurated.length + scoped.length,
 				sent: batch.length,
-				live: todayFacts.length,
-				liveOrigin: todayOrigin,
+				live: scoped.length,
+				liveOrigin: scopedOrigin,
 				curated: filteredCurated.length,
 				dataset: curated.file ? path.basename(curated.file) : null,
 				lang: lang,
 				tone: cfg.tone || "family",
 				today: feed.todayKey(now),
+				scope: scope,
+				scopeLabel: scopeLabel,
+				categories: categories.include,
+				excludeCategories: categories.exclude,
+				categoriesIgnored: categories.ignored,
+				unknownCategories: categories.unknown,
+				availableCategories: categories.available,
 			},
 		});
 
+		const catNote = categories.include.length || categories.exclude.length
+			? `, rubrieken ${categories.include.length ? "+" + categories.include.join("+") : ""}` +
+				`${categories.include.length && categories.exclude.length ? " " : ""}` +
+				`${categories.exclude.length ? "-" + categories.exclude.join("-") : ""}`
+			: "";
 		Log.info(
 			`[MMM-SourcedFacts] ${batch.length} feiten naar de frontend ` +
 				`(dataset ${filteredCurated.length}${curated.file ? " uit " + path.basename(curated.file) : ""}, ` +
-				`vandaag ${todayFacts.length} via ${todayOrigin})`
+				`${scopeLabel} ${scoped.length} via ${scopedOrigin}${catNote})`
 		);
+	},
+
+	/**
+	 * Work out which categories to keep, and say so when the filter cannot work
+	 * (the English feed/dataset carries no sections) instead of silently showing
+	 * nothing.
+	 */
+	resolveCategories: function (facts, cfg) {
+		const available = poolLib.availableCategories(facts);
+		const names = available.map((c) => c.name);
+		const wanted = poolLib.parseCategoryList(cfg && cfg.categories);
+		const unwanted = poolLib.parseCategoryList(cfg && cfg.excludeCategories);
+		const unknown = wanted.concat(unwanted).filter((name) => !names.includes(name));
+
+		if (!names.length) {
+			if ((wanted.length || unwanted.length) && !this.categoryWarningShown) {
+				this.categoryWarningShown = true;
+				Log.warn(
+					"[MMM-SourcedFacts] deze dataset heeft geen rubrieken; het categorie-filter wordt " +
+						"genegeerd (alleen 'lang: nl' levert rubrieken)"
+				);
+			}
+			return { include: [], exclude: [], available, unknown, ignored: wanted.length + unwanted.length > 0 };
+		}
+
+		if (unknown.length && !this.categoryWarningShown) {
+			this.categoryWarningShown = true;
+			Log.warn(`[MMM-SourcedFacts] onbekende rubriek(en): ${unknown.join(", ")} — kies uit ${names.join(", ")}`);
+		}
+
+		return {
+			include: wanted.filter((name) => names.includes(name)),
+			exclude: unwanted.filter((name) => names.includes(name)),
+			available,
+			unknown,
+			ignored: false,
+		};
 	},
 
 	/** Fetch today's feed in the background; re-serve only when it worked. */

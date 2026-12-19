@@ -11,9 +11,11 @@
     "validate:nl": "node scripts/validate.js nl",
     "verify-sources": "node scripts/verify-sources.js",
     "livecheck": "node scripts/livecheck.js",
+    "categories": "node scripts/categories.js",
     "preview": "node scripts/preview.js",
     "test": "node scripts/selftest.js",
-    "check": "node --check MMM-SourcedFacts.js && node --check node_helper.js && node --check lib/wikimedia.js && node --check lib/pool.js && node --check lib/feed.js && node --check lib/tone.js && node --check lib/nlwiki.js && node --check scripts/harvest.js && node --check scripts/harvest-nl.js && node --check scripts/reclean.js && node --check scripts/validate.js && node --check scripts/livecheck.js && node --check scripts/preview.js && node --check scripts/selftest.js"
+    "check:helper": "node scripts/check-helper.js",
+    "check": "node --check MMM-SourcedFacts.js && node --check node_helper.js && node --check lib/wikimedia.js && node --check lib/pool.js && node --check lib/feed.js && node --check lib/tone.js && node --check lib/nlwiki.js && node --check scripts/harvest.js && node --check scripts/harvest-nl.js && node --check scripts/reclean.js && node --check scripts/validate.js && node --check scripts/livecheck.js && node --check scripts/categories.js && node --check scripts/check-helper.js && node --check scripts/preview.js && node --check scripts/selftest.js && node scripts/selftest.js && node scripts/check-helper.js"
   },
   "keywords": [
     "magicmirror",

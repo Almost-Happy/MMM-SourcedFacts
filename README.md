@@ -60,10 +60,12 @@ No `npm install` is needed: the module has zero dependencies.
   module: "MMM-SourcedFacts",
   position: "bottom_bar",
   config: {
-    updateInterval: 20,   // seconds per fact
-    fadeSpeed: 1,         // seconds of fade
-    source: "hybrid",     // hybrid | onthisday | cached
-    lang: "nl",           // "nl" = Dutch date pages, "en" = English feed + dataset
+    updateInterval: 20,      // seconds per fact
+    fadeSpeed: 1,            // seconds of fade
+    source: "hybrid",        // hybrid | onthisday | cached
+    lang: "nl",              // "nl" = Dutch date pages, "en" = English feed + dataset
+    dateScope: "day",        // day | dayOfMonth | month | any
+    categories: [],          // e.g. ["sport", "muziek"] — nl only
     showSource: true,
     tone: "family",
   },
@@ -74,9 +76,13 @@ No `npm install` is needed: the module has zero dependencies.
 | --- | --- | --- |
 | `updateInterval` | `20` | seconds a fact stays on screen |
 | `fadeSpeed` | `1` | fade duration in seconds |
-| `source` | `hybrid` | `hybrid` = today's facts + dataset filler, `onthisday` = today's facts only, `cached` = the rest of the dataset only, no day-selection |
+| `source` | `hybrid` | `hybrid` = in-scope facts first + dataset filler from the same scope, `onthisday` = in-scope facts only, `cached` = bundled dataset only, no network |
 | `lang` | `en` | `nl` = Dutch dataset from nl.wikipedia date pages (works offline, today's facts included); `en`/`de`/`fr`/... = live Wikimedia feed plus the English dataset as filler |
-| `todayOnly` | `false` | restrict to facts tagged with today's month/day (few, so it repeats; off by default) |
+| `dateScope` | `day` | which calendar days a fact may come from: `day` = the same date in any year (every 19 December), `dayOfMonth` = that day number in every month (every 19th), `month` = the whole current month (all of December), `any` = no date filter (the whole year, the old behaviour). Aliases such as `on this day`, `day-of-month`, `this month`, `whole year` work too |
+| `categories` | `[]` | keep only these rubrieken; empty = all. Accepts an array or `"sport,muziek"`, and English aliases (`sports`, `music`, `science`, ...). Only the Dutch dataset carries rubrieken |
+| `excludeCategories` | `[]` | drop these rubrieken on top of that |
+| `showCategory` | `false` | append the rubriek to the source line (`Wikipedia · Pertinax · politiek`) |
+| `todayOnly` | `false` | deprecated; `true` is the same as `dateScope: "day"` and only applies when `dateScope` is absent |
 | `showSource` | `true` | show the `Wikipedia · Article` line under the fact |
 | `maxLength` | `220` | drop longer facts |
 | `tone` | `family` | `family` drops whole war/disaster/crime sections and blocks grim wording, `all` keeps everything |
@@ -95,6 +101,54 @@ for the English set about 47% survives, for the Dutch set whole sections
 label their own entries, which beats keyword guessing. On top of that a keyword
 blocklist runs (`toneBlocklist: ["torture"]` to extend, `tone: "all"` to disable).
 
+### Scope: exact day, day number, or month
+
+`dateScope` applies to **everything** the module shows, not only to the live feed,
+so `dateScope: "day"` no longer mixes in facts from the rest of the year. What is
+left, measured on the Dutch dataset (13.107 facts) on 19 December:
+
+| `dateScope` | pool | time before it repeats (25 s per fact) |
+| --- | --- | --- |
+| `day` — 19 December, all years | 39 facts (29 after `tone: family` + `maxLength: 175`) | ~13 min |
+| `dayOfMonth` — every 19th | 301 | ~2 hours |
+| `month` — all of December | 563 | ~4 hours |
+| `any` — the whole dataset | 13107 | days |
+
+`day` is the honest "on this day", and it repeats. Widen the scope if that
+becomes annoying: `dayOfMonth` still has a date hook, `month` is a seasonal mix,
+`any` is the old behaviour.
+
+### Categories
+
+The Dutch date pages label every entry with its own rubriek; the harvest keeps it
+as `section`. The English feed has no such labels, so there a `categories` filter
+is reported as ignored in the log instead of silently showing nothing.
+
+Rubrieken in the bundled Dutch dataset:
+
+```
+politiek 2821 · sport 2575 · algemeen 2128 · wetenschap en technologie 1495
+oorlog 1255 · religie 791 · media 610 · kunst 368 · criminaliteit 217
+recreatie 213 · muziek 198 · economie 194 · infrastructuur 180
+gezondheid 40 · bouwkunst 22
+```
+
+Ask the module instead of trusting the table:
+
+```bash
+npm run categories -- nl                # counts per rubriek + what today yields
+node scripts/categories.js nl --scope month
+```
+
+A narrow whitelist on a narrow scope is thin by construction: `dateScope: "day"`
+with `categories: ["muziek"]` is usually empty for a given date, and the module
+then says so on screen rather than showing unrelated facts. Pair a narrow
+category list with a wider scope (`dayOfMonth` or `month`).
+
+Naming is forgiving: `["sports", "Music"]`, `"sport,muziek"` and
+`["wetenschap"]` all resolve to the dataset's own labels; an unknown name is
+logged with the list of valid ones (`stats.unknownCategories` also carries it).
+
 ## Scripts
 
 ```bash
@@ -105,12 +159,15 @@ node scripts/reclean.js  # re-apply text cleaning rules without refetching
 npm run validate         # integrity of the English dataset
 npm run validate:nl -- --check-urls 25   # + live HTTP 200 check on 25 sources
 npm run verify-sources -- nl   # red links -> fall back to the date page (run after harvest:nl)
-npm test                 # offline logic tests (pool, tone, nlwiki parser, datasets)
+npm test                 # offline logic tests (pool, scope, categories, tone, parser, datasets)
+npm run check:helper     # node_helper.serve() end-to-end with stubbed MM modules
+npm run categories -- nl # rubriek counts + what the current scope yields
 node scripts/livecheck.js en   # end-to-end: feed -> batch, prints samples
 node scripts/preview.js out.html nl  # standalone HTML preview, no mirror needed
 ```
 
-`npm test` runs `scripts/selftest.js` (30 assertions) and `npm run check`
+`npm test` runs `scripts/selftest.js` (52 assertions), `npm run check:helper`
+exercises `node_helper.serve()` with stubbed MagicMirror modules, and `npm run check`
 (node syntax checks on every source file).
 
 ## How it works

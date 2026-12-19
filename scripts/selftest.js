@@ -52,6 +52,55 @@ ok(
 	pool.filterFacts(cleaned, { todayOnly: true, month: 1, day: 1 }).length === 3
 );
 
+console.log("pool dateScope");
+const dated = [
+	{ text: "A", source: "s", month: 12, day: 19, section: "sport" },
+	{ text: "B", source: "s", month: 5, day: 19, section: "muziek" },
+	{ text: "C", source: "s", month: 12, day: 3, section: "kunst" },
+	{ text: "D", source: "s", month: 7, day: 4, section: "politiek" },
+	{ text: "E", source: "s", month: 1, day: 1 },
+	{ text: "F", source: "s" }, // no date at all
+];
+const texts = (list) => list.map((f) => f.text).join("");
+ok(
+	"'day' keeps the exact date only (every 19 December, all years)",
+	texts(pool.filterFacts(dated, { scope: "day", month: 12, day: 19 })) === "A"
+);
+ok(
+	"'dayOfMonth' keeps every 19th in any month",
+	texts(pool.filterFacts(dated, { scope: "dayOfMonth", month: 12, day: 19 })) === "AB"
+);
+ok("'month' keeps the whole current month", texts(pool.filterFacts(dated, { scope: "month", month: 12, day: 19 })) === "AC");
+ok(
+	"'any' keeps the whole year (undated facts included)",
+	texts(pool.filterFacts(dated, { scope: "any", month: 12, day: 19 })) === "ABCDEF"
+);
+ok("a fact without a date never passes a scope", !pool.filterFacts(dated, { scope: "month", month: 12 }).some((f) => f.text === "F"));
+ok(
+	"scope aliases normalize (incl. English)",
+	pool.normalizeDateScope("on this day") === "day" &&
+		pool.normalizeDateScope("day-of-month") === "dayOfMonth" &&
+		pool.normalizeDateScope("This Month") === "month" &&
+		pool.normalizeDateScope("whole year") === "any" &&
+		pool.normalizeDateScope(true) === "day"
+);
+ok("an unknown scope falls back to 'day'", pool.normalizeDateScope("weekday") === "day" && !pool.isKnownScope("weekday"));
+ok("dateScope wins over the deprecated todayOnly", pool.normalizeDateScope("month", false) === "month");
+
+console.log("pool categories");
+ok("whitelist keeps only the named categories", texts(pool.filterFacts(dated, { categories: ["sport", "kunst"] })) === "AC");
+ok("English aliases map onto the Dutch sections", pool.parseCategoryList("sports, Music").join("|") === "sport|muziek");
+ok("a comma/semicolon string works", pool.parseCategoryList("sport;muziek,kunst").length === 3);
+ok("exclude drops one category", texts(pool.filterFacts(dated, { excludeCategories: ["sport"] })).indexOf("A") === -1);
+ok("a whitelist drops facts without a category", !pool.filterFacts(dated, { categories: ["sport"] }).some((f) => f.text === "F"));
+ok("without a whitelist they survive", pool.filterFacts(dated, { excludeCategories: ["sport"] }).some((f) => f.text === "F"));
+const counts = pool.availableCategories(dated);
+ok(
+	"availableCategories counts per category and sorts by count",
+	counts[0].count >= 1 && counts.some((c) => c.name === "sport" && c.count === 1)
+);
+ok("hasCategories sees whether the data has sections", pool.hasCategories(dated) && !pool.hasCategories(cleaned));
+
 console.log("pool.composePool");
 const live = [fake[0]];
 const hybrid = pool.composePool({ source: "hybrid", curated: cleaned.slice(1), live, batchSize: 2 });
@@ -61,6 +110,21 @@ ok("cached ignores live facts", pool.composePool({ source: "cached", curated: cl
 ok(
 	"onthisday falls back to curated when the feed is empty",
 	pool.composePool({ source: "onthisday", curated: cleaned, live: [], batchSize: 10 }).length === 3
+);
+ok(
+	"hybrid filler stays inside a narrow scope (no whole-year filler)",
+	pool.composePool({ source: "hybrid", curated: dated, live: [dated[0]], batchSize: 50, scope: "day", month: 12, day: 19 }).length === 1
+);
+ok(
+	"a month scope never leaks facts from another month",
+	pool
+		.composePool({ source: "hybrid", curated: dated, live: [], batchSize: 50, scope: "month", month: 12 })
+		.every((f) => f.month === 12)
+);
+const manyLive = Array.from({ length: 50 }, (_, i) => ({ text: "in scope " + i, source: "s", month: 12, day: 19 }));
+ok(
+	"a large in-scope set is sampled, not sliced, down to batchSize",
+	pool.composePool({ source: "onthisday", curated: [], live: manyLive, batchSize: 10, scope: "day", month: 12, day: 19 }).length === 10
 );
 
 console.log("pool.sample");
@@ -114,6 +178,16 @@ if (nlDataset.facts.length) {
 		nlDataset.facts.every((f) => /^https:\/\/nl\.wikipedia\.org\/wiki\//.test(f.source))
 	);
 	ok("every Dutch fact has month and day", nlDataset.facts.every((f) => f.month >= 1 && f.month <= 12 && f.day >= 1 && f.day <= 31));
+const nlCategories = pool.availableCategories(nlDataset.facts);
+ok("the Dutch dataset carries categories", nlCategories.length >= 10);
+ok(
+	"category names are canonical (no aliases leaking through)",
+	nlCategories.every((c) => pool.CATEGORY_NAMES.includes(c.name))
+);
+ok(
+	"a category filter narrows the Dutch dataset",
+	pool.filterFacts(nlDataset.facts, { categories: ["sport"], scope: "any" }).every((f) => f.section === "sport")
+);
 } else {
 	console.log("  (Dutch dataset nog niet geharvest — node scripts/harvest-nl.js)");
 }
