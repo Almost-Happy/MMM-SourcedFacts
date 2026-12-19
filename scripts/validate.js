@@ -21,7 +21,7 @@ const nlwiki = require("../lib/nlwiki");
 const args = process.argv.slice(2);
 const urlIdx = args.indexOf("--check-urls");
 const urlSamples = urlIdx >= 0 ? Number(args[urlIdx + 1] || 10) : 0;
-const positional = args.filter((a, i) => !a.startsWith("--") && i !== urlIdx + 1);
+const positional = args.filter((a, i) => !a.startsWith("--") && !(urlIdx >= 0 && i === urlIdx + 1));
 const lang = positional[0] || "en";
 const onlyMusic = args.includes("--only-music");
 const withMusic = onlyMusic || args.includes("--music");
@@ -58,7 +58,10 @@ function checkDataset(data) {
     if (fact.text) {
       const len = fact.text.length;
       lengths.push(len);
-      if (len < 40 || len > 300) fail(`length ${len} out of range: ${short}`);
+      // 30 is deliberately low: a music one-liner like "Patience is een single
+      // van Take That." is a fine fact, and the mirror's own maxLength cuts the
+      // long end anyway.
+      if (len < 30 || len > 300) fail(`length ${len} out of range: ${short}`);
       if (seen.has(fact.text)) fail(`duplicate: ${short}`);
       seen.add(fact.text);
     }
