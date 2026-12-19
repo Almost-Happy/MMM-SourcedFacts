@@ -86,6 +86,13 @@ check(
 check("no fact exceeds maxLength", p.facts.every((f) => f.text.length <= 175));
 check("Dutch categories are reported", Array.isArray(p.stats.availableCategories) && p.stats.availableCategories.length >= 10);
 
+console.log("source 'onthisday' is strict");
+p = serveWith(Object.assign({}, base, { dateScope: "day", source: "onthisday" }));
+check("every fact is from 19 December", p.facts.every((f) => f.month === 12 && f.day === 19));
+check("no other dates leak in", new Set(p.facts.map((f) => `${f.month}-${f.day}`)).size === 1, [...new Set(p.facts.map((f) => `${f.month}-${f.day}`))].join());
+check("the batch is the whole day pool (no year filler)", p.facts.length === p.stats.total, `${p.facts.length} vs ${p.stats.total}`);
+check("stats.liveOrigin is dataset-today for nl", p.stats.liveOrigin === "dataset-today", p.stats.liveOrigin);
+
 console.log("dateScope 'dayOfMonth'");
 p = serveWith(Object.assign({}, base, { dateScope: "dayOfMonth" }));
 check("every fact is from a 19th", p.facts.every((f) => f.day === 19));

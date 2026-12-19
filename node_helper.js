@@ -136,11 +136,14 @@ module.exports = NodeHelper.create({
 		});
 
 		const scopeLabel = describeScope(scope, month, day);
+		// The fallback path reuses the same list twice (in-scope == whole scope),
+		// so count unique facts instead of adding both lengths.
+		const totalUnique = new Set(filteredCurated.concat(scoped).map((fact) => fact.text)).size;
 
 		this.sendSocketNotification("SF_FACTS", {
 			facts: batch,
 			stats: {
-				total: filteredCurated.length + scoped.length,
+				total: totalUnique,
 				sent: batch.length,
 				live: scoped.length,
 				liveOrigin: scopedOrigin,

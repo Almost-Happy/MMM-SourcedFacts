@@ -118,6 +118,21 @@ left, measured on the Dutch dataset (13.107 facts) on 19 December:
 becomes annoying: `dayOfMonth` still has a date hook, `month` is a seasonal mix,
 `any` is the old behaviour.
 
+Want *only* on-this-day facts — nothing from any other date, ever — combine it
+with `source: "onthisday"`:
+
+```javascript
+config: {
+  lang: "nl",
+  dateScope: "day",        // of "dayOfMonth" / "month" voor een breder bereik
+  source: "onthisday",     // uitsluitend feiten binnen dat bereik, geen filler
+}
+```
+
+`hybrid` fills the remaining batch slots from the same scope, so with `dateScope:
+"day"` both settings show the same 29 facts; `onthisday` is the explicit one: it
+never widens to another date, whatever the scope is later set to.
+
 ### Categories
 
 The Dutch date pages label every entry with its own rubriek; the harvest keeps it
