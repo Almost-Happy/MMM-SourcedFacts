@@ -44,6 +44,7 @@ function parseArgs(argv) {
 		out: DEFAULT_OUT,
 		lang: "nl",
 		sleepMs: 250,
+		writeEvery: 10,
 		force: false,
 	};
 	for (let i = 0; i < argv.length; i++) {
@@ -56,6 +57,7 @@ function parseArgs(argv) {
 		else if (arg === "--min-sitelinks") out.minSitelinks = Number(next());
 		else if (arg === "--min-year") out.minYear = Number(next());
 		else if (arg === "--translator") out.translator = next();
+		else if (arg === "--write-every") out.writeEvery = Number(next());
 		else if (arg === "--out") out.out = path.resolve(next());
 		else if (arg === "--lang") out.lang = next();
 		else if (arg === "--sleep") out.sleepMs = Number(next());
@@ -70,6 +72,19 @@ function parseArgs(argv) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const dayKey = (month, day) => `${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+
+/**
+ * Harvest the current month first, so today's facts exist within minutes
+ * instead of after a two-hour run that starts in January.
+ */
+function orderMonths(current, days) {
+	if (days && days.length) {
+		const wanted = Array.from(new Set(days.map(([month]) => month)));
+		return wanted.concat(Array.from({ length: 12 }, (_, i) => i + 1).filter((m) => !wanted.includes(m)));
+	}
+	const rest = Array.from({ length: 12 }, (_, i) => i + 1).filter((m) => m !== current);
+	return [current].concat(rest);
+}
 
 function readJson(file, fallback) {
 	try {
@@ -217,6 +232,38 @@ async function harvestDay(month, day, candidates, options, caches) {
 	return { facts, considered: onThisDay.length };
 }
 
+/** Write the dataset from whatever is in the state; run repeatedly during the harvest. */
+function writeOutput(state, options, monthsDone) {
+	const facts = Object.values(state.facts).sort(
+		(a, b) => a.month - b.month || a.day - b.day || (b.year || 0) - (a.year || 0)
+	);
+	const counters = facts.reduce(
+		(acc, fact) => {
+			acc.total++;
+			acc[fact.sourceKind] = (acc[fact.sourceKind] || 0) + 1;
+			return acc;
+		},
+		{ total: 0 }
+	);
+
+	const payload = {
+		$comment:
+			"Muziekfeiten: releases (album, studioalbum, ep, single, nummer) met een publicatiedatum op dag-precisie in Wikidata. Tekst is de samenvatting van het nl.wikipedia-artikel, anders een vertaalde en/de-samenvatting (translatedFrom), anders een Nederlandse zin uit de Wikidata-labels. Bron = het artikel waar de tekst vandaan komt. Opnieuw genereren: node scripts/harvest-music.js",
+		generated: new Date().toISOString(),
+		lang: options.lang,
+		source: "wikidata",
+		origin: "wikidata",
+		license: "CC BY-SA 4.0 (Wikipedia-teksten) / CC0 (Wikidata)",
+		monthsCovered: monthsDone,
+		counters,
+		count: facts.length,
+		facts,
+	};
+	fs.mkdirSync(path.dirname(options.out), { recursive: true });
+	fs.writeFileSync(options.out, JSON.stringify(payload));
+	return { facts, counters };
+}
+
 (async function main() {
 	const options = parseArgs(process.argv.slice(2));
 	const state = loadState(options);
@@ -225,10 +272,13 @@ async function harvestDay(month, day, candidates, options, caches) {
 		translations: translateLib.loadCache(translateLib.CACHE_FILE),
 	};
 
-	const months = options.months || [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+	const months = options.months || orderMonths(new Date().getMonth() + 1, options.days);
 	console.log(`# muziek-releases uit Wikidata: ${months.length} maand(en), per dag ${options.perDay} feiten, vertaler '${options.translator}'`);
+	console.log(`# orde: ${months.join(", ")}`);
 	console.log(`# al klaar: ${Object.keys(state.doneDays).length} dagen, ${Object.keys(state.facts).length} feiten in de staat`);
 
+	let sinceWrite = 0;
+	const monthsDone = new Set(months.filter((month) => Object.keys(state.doneDays).some((key) => Number(key.slice(0, 2)) === month)));
 	for (const month of months) {
 		let daysToDo = null;
 		if (options.days) daysToDo = options.days.filter(([m]) => m === month).map(([, d]) => d);
@@ -263,42 +313,24 @@ async function harvestDay(month, day, candidates, options, caches) {
 			for (const fact of facts) state.facts[fact.item] = fact;
 			state.doneDays[dayKey(month, day)] = { facts: facts.length, considered };
 			saveState(state);
+			monthsDone.add(month);
 			console.log(
 				`  ${dayKey(month, day)}: ${facts.length} feiten (uit ${considered} dag-precieze items, ${candidates.length} kandidaten) — totaal ${Object.keys(state.facts).length}`
 			);
+			// Write the dataset as we go: a killed run (or a crash) leaves a
+			// usable file behind, and this file is what the mirror reads.
+			if (++sinceWrite >= options.writeEvery) {
+				sinceWrite = 0;
+				const partial = writeOutput(state, options, monthsDone.size);
+				console.log(`  (tussentijds weggeschreven: ${partial.facts.length} feiten -> ${path.relative(ROOT, options.out)})`);
+			}
 			await sleep(options.sleepMs);
 		}
 		translateLib.saveCache(caches.translations, translateLib.CACHE_FILE);
 		writeJson(SUMMARY_CACHE, caches.summaries);
 	}
 
-	const facts = Object.values(state.facts).sort(
-		(a, b) => a.month - b.month || a.day - b.day || (b.year || 0) - (a.year || 0)
-	);
-	const counters = facts.reduce(
-		(acc, fact) => {
-			acc.total++;
-			acc[fact.sourceKind] = (acc[fact.sourceKind] || 0) + 1;
-			return acc;
-		},
-		{ total: 0 }
-	);
-
-	const payload = {
-		$comment:
-			"Muziekfeiten: releases (album, studioalbum, ep, single, nummer) met een publicatiedatum op dag-precisie in Wikidata. Tekst is de samenvatting van het nl.wikipedia-artikel, anders een vertaalde en/de-samenvatting (translatedFrom), anders een Nederlandse zin uit de Wikidata-labels. Bron = het artikel waar de tekst vandaan komt. Opnieuw genereren: node scripts/harvest-music.js",
-		generated: new Date().toISOString(),
-		lang: options.lang,
-		source: "wikidata",
-		origin: "wikidata",
-		license: "CC BY-SA 4.0 (Wikipedia-teksten) / CC0 (Wikidata)",
-		monthsCovered: months.length,
-		counters,
-		count: facts.length,
-		facts,
-	};
-	fs.mkdirSync(path.dirname(options.out), { recursive: true });
-	fs.writeFileSync(options.out, JSON.stringify(payload));
+	const { facts, counters } = writeOutput(state, options, monthsDone.size);
 	console.log(`\n${facts.length} muziekfeiten -> ${path.relative(ROOT, options.out)}`);
 	console.log("herkomst:", JSON.stringify(counters));
 	const missing = 366 - Object.keys(state.doneDays).length;
