@@ -92,7 +92,7 @@ module.exports = NodeHelper.create({
 			}
 		}
 
-		const curated = poolLib.loadCurated(lang);
+		const curated = poolLib.loadCurated(lang, { music: cfg.music !== false });
 		const toneOptions = {
 			tone: cfg.tone || "family",
 			extraWords: cfg.toneBlocklist || [],
@@ -149,6 +149,8 @@ module.exports = NodeHelper.create({
 				liveOrigin: scopedOrigin,
 				curated: filteredCurated.length,
 				dataset: curated.file ? path.basename(curated.file) : null,
+				music: curated.music || 0,
+				musicDataset: curated.musicFile ? path.basename(curated.musicFile) : null,
 				lang: lang,
 				tone: cfg.tone || "family",
 				today: feed.todayKey(now),
@@ -167,10 +169,13 @@ module.exports = NodeHelper.create({
 				`${categories.include.length && categories.exclude.length ? " " : ""}` +
 				`${categories.exclude.length ? "-" + categories.exclude.join("-") : ""}`
 			: "";
+		const musicNote = curated.music
+			? `, +${curated.music} muziekfeiten uit ${path.basename(curated.musicFile)}`
+			: "";
 		Log.info(
 			`[MMM-SourcedFacts] ${batch.length} feiten naar de frontend ` +
 				`(dataset ${filteredCurated.length}${curated.file ? " uit " + path.basename(curated.file) : ""}, ` +
-				`${scopeLabel} ${scoped.length} via ${scopedOrigin}${catNote})`
+				`${scopeLabel} ${scoped.length} via ${scopedOrigin}${catNote}${musicNote})`
 		);
 	},
 

@@ -27,6 +27,11 @@ Three Wikimedia sources, no hand-written or invented text, and no API key:
    every entry carries month/day, so "today in history" works offline in Dutch.
    Each fact also keeps its subsection (algemeen, kunst, sport, oorlog, ...),
    which the tone filter uses.
+4. **Bundled music dataset** — `facts/sourced-music-nl.json`: releases (album,
+   studio album, EP, single, song) whose publication date in **Wikidata** has day
+   precision, with the sentence taken from Dutch Wikipedia prose when it exists
+   and otherwise translated from the English/German summary. See *Music facts*
+   below.
 
 Pick between them with `lang`:
 
@@ -82,6 +87,7 @@ No `npm install` is needed: the module has zero dependencies.
 | `categories` | `[]` | keep only these rubrieken; empty = all. Accepts an array or `"sport,muziek"`, and English aliases (`sports`, `music`, `science`, ...). Only the Dutch dataset carries rubrieken |
 | `excludeCategories` | `[]` | drop these rubrieken on top of that |
 | `showCategory` | `false` | append the rubriek to the source line (`Wikipedia · Pertinax · politiek`) |
+| `music` | `true` | mix in the harvested music set (`facts/sourced-music-<lang>.json`) when that file is present; `false` leaves it out |
 | `todayOnly` | `false` | deprecated; `true` is the same as `dateScope: "day"` and only applies when `dateScope` is absent |
 | `showSource` | `true` | show the `Wikipedia · Article` line under the fact |
 | `maxLength` | `220` | drop longer facts |
@@ -164,24 +170,78 @@ Naming is forgiving: `["sports", "Music"]`, `"sport,muziek"` and
 `["wetenschap"]` all resolve to the dataset's own labels; an unknown name is
 logged with the list of valid ones (`stats.unknownCategories` also carries it).
 
+### Music facts
+
+The "on this day" feed has no music section and nl.wikipedia's own *muziek*
+rubriek holds ~200 facts for the whole year (nothing on most days). **Wikidata**
+is the source that does have day precision: ~200 releases per day.
+
+```
+2011 — Wild Ones is een nummer van de Amerikaanse rapper Flo Rida die voor dit
+nummer samenwerkte met de Australische zangeres Sia Furler.   Wikipedia · Wild Ones
+```
+
+How a fact is built, in order of preference:
+
+1. the nl.wikipedia summary of the release (real Dutch prose, no translation);
+2. the English (or German) summary, machine-translated to Dutch — the fact then
+   says `Wikipedia (en)` on the source line, and `translatedFrom` in the data;
+3. a Dutch sentence built from the Wikidata labels
+   (`<artiest> brengt de single '<titel>' uit.`), for items without an article.
+
+Only items released on 2..31 of a month qualify without further checks, because
+Wikidata stores a year- or month-precision date as `YYYY-01-01` / `YYYY-MM-01`:
+the 1st is the only day that needs an explicit `wikibase:timePrecision 11`
+verification, and that check runs in the enrichment step. Skipping it once
+produced a 1 January that was 31.000 items of junk.
+
+The harvest is **resumable**: progress per day lives in
+`cache/harvest-music-state.json`, summaries in `cache/summaries.json` and
+translations in `cache/translations.json`, so killing and re-running continues
+where it stopped instead of re-translating thousands of sentences.
+
+```bash
+npm run harvest:music                        # all 366 days, ~20 facts/day (~2 h)
+node scripts/harvest-music.js --month 12     # one month
+node scripts/harvest-music.js --day 12-19    # one day
+node scripts/harvest-music.js --translator none    # Dutch templates only, no translation
+DEEPL_API_KEY=... node scripts/harvest-music.js --translator deepl
+npm run validate:music                       # integrity of the music set
+node scripts/categories.js nl | grep muziek   # how many music facts a day yields
+```
+
+The translation uses the free endpoint the browser dictionary widget uses; when
+one host starts answering 429 the other is tried, and `--translator deepl`
+switches to DeepL (needs a key). Facts that could not be translated fall back to
+the Dutch template rather than to English text on the mirror.
+
+`categories: ["muziek"]` turns the bar into music only, because every music fact
+carries `section: "muziek"`. Without a `categories` filter they simply mix with
+the general day facts — with ~20 music facts a day next to ~29 general ones, a
+rotating bar shows roughly 40% music.
+
 ## Scripts
 
 ```bash
 npm run harvest          # English dataset from the Wikimedia feed (366 days, ~2 min)
 npm run harvest:nl       # Dutch dataset from nl.wikipedia date pages (~4 min)
+npm run harvest:music    # music releases from Wikidata + translated prose (~2 h, resumable)
 node scripts/harvest.js en de fr
 node scripts/reclean.js  # re-apply text cleaning rules without refetching
 npm run validate         # integrity of the English dataset
 npm run validate:nl -- --check-urls 25   # + live HTTP 200 check on 25 sources
+npm run validate:music   # integrity of the music dataset
 npm run verify-sources -- nl   # red links -> fall back to the date page (run after harvest:nl)
 npm test                 # offline logic tests (pool, scope, categories, tone, parser, datasets)
 npm run check:helper     # node_helper.serve() end-to-end with stubbed MM modules
+npm run check:wikidata   # one day through the two-step Wikidata flow, with timings
+npm run check:text       # date/length cleaning of harvested prose
 npm run categories -- nl # rubriek counts + what the current scope yields
 node scripts/livecheck.js en   # end-to-end: feed -> batch, prints samples
 node scripts/preview.js out.html nl  # standalone HTML preview, no mirror needed
 ```
 
-`npm test` runs `scripts/selftest.js` (52 assertions), `npm run check:helper`
+`npm test` runs `scripts/selftest.js` (74 assertions), `npm run check:helper`
 exercises `node_helper.serve()` with stubbed MagicMirror modules, and `npm run check`
 (node syntax checks on every source file).
 
@@ -209,6 +269,12 @@ exercises `node_helper.serve()` with stubbed MagicMirror modules, and `npm run c
   GitHub will report the repository as "MIT" because `LICENSE` covers the code;
   the data carries its own licence, so keep the per-entry source URLs and the
   on-screen attribution when you redistribute it.
+- **Music facts**: the structured part (title, artist, release date, type) comes
+  from Wikidata, which is
+  [CC0](https://creativecommons.org/publicdomain/zero/1.0/); the sentences are
+  Wikipedia prose, and the ones without a Dutch article are machine translations
+  of it, i.e. a CC BY-SA derivative work. That is why a translated fact shows
+  `Wikipedia (en)` and keeps the URL of the article it came from.
 - Inspired by [MMM-Facts](https://github.com/alanshen111/MMM-Facts) by Alan Shen.
 
 ## Known limits

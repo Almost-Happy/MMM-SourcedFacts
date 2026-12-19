@@ -32,6 +32,9 @@ Module.register("MMM-SourcedFacts", {
 		excludeCategories: [],
 		// append the category to the source line
 		showCategory: false,
+		// mix in the harvested music-release set (facts/sourced-music-<lang>.json)
+		// when it is present
+		music: true,
 		// show "Wikipedia · Article" under every fact
 		showSource: true,
 		// drop facts longer than this many characters (0 = no limit)
@@ -86,6 +89,7 @@ Module.register("MMM-SourcedFacts", {
 			todayOnly: this.config.todayOnly,
 			categories: this.config.categories,
 			excludeCategories: this.config.excludeCategories,
+			music: this.config.music,
 			maxLength: this.config.maxLength,
 			batchSize: this.config.batchSize,
 			tone: this.config.tone,
@@ -151,7 +155,9 @@ Module.register("MMM-SourcedFacts", {
 
 	sourceLabel: function (fact) {
 		if (!fact || !fact.source) return "";
-		var label = "Wikipedia · " + (fact.title || fact.pageTitle || "bron");
+		// Translated facts keep the original article as their source, and say so.
+		var lang = fact.translatedFrom ? " (" + fact.translatedFrom + ")" : "";
+		var label = "Wikipedia" + lang + " · " + (fact.title || fact.pageTitle || "bron");
 		if (this.config.showCategory && fact.section) label += " · " + fact.section;
 		return label;
 	},

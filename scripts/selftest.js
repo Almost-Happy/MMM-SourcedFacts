@@ -10,6 +10,9 @@ const assert = require("assert");
 const pool = require("../lib/pool");
 const tone = require("../lib/tone");
 const nlwiki = require("../lib/nlwiki");
+const wikimedia = require("../lib/wikimedia");
+const wikidata = require("../lib/wikidata");
+const translate = require("../lib/translate");
 
 let checks = 0;
 function ok(label, condition) {
@@ -191,5 +194,102 @@ ok(
 } else {
 	console.log("  (Dutch dataset nog niet geharvest — node scripts/harvest-nl.js)");
 }
+
+console.log("wikimedia.cleanExtract / normalizeFactText");
+ok(
+	"reduces a release date in the prose to its year",
+	wikimedia.normalizeFactText("Uitgebracht op 16 december 2022 in Nederland.") === "Uitgebracht in 2022 in Nederland."
+);
+ok(
+	"handles an English date",
+	wikimedia.normalizeFactText("It was released on December 19, 2011 by Island Records.") ===
+		"It was released in 2011 by Island Records."
+);
+ok("fixes the EP translation artefact", /de vijfde ep/.test(wikimedia.normalizeFactText("het vijfde verlengde stuk")));
+ok(
+	"keeps a normal sentence intact",
+	wikimedia.normalizeFactText("Wild Ones is een nummer van de Amerikaanse rapper Flo Rida.") ===
+		"Wild Ones is een nummer van de Amerikaanse rapper Flo Rida."
+);
+ok(
+	"stops at a sentence boundary instead of cutting a word",
+	wikimedia.cleanExtract("Eerste zin hier. Tweede zin die er echt niet meer bij past.", { maxLength: 30, minLength: 5 }) ===
+		"Eerste zin hier."
+);
+ok(
+	"takes two sentences when the first is very short",
+	wikimedia.cleanExtract("Kort. Daarna een tweede zin die de boel aanvult.", { maxLength: 200, minLength: 45 }).startsWith("Kort. Daarna")
+);
+
+console.log("lib/translate");
+ok("parses the gtx shape", translate.parseGoogleJson([[["Vertaald", "Translated", null]]]) === "Vertaald");
+ok("parses the dict-chrome-ex shape", translate.parseGoogleJson(["", "Vertaald"]) === "Vertaald");
+ok("parses a single-element list", translate.parseGoogleJson(["Vertaald"]) === "Vertaald");
+ok("returns null for an empty answer", translate.parseGoogleJson([""]) === null);
+const cacheKeyA = translate.cacheKey("en", "nl", "Hello world");
+ok("cache keys are stable and language-aware", cacheKeyA === translate.cacheKey("en", "nl", "Hello world") && cacheKeyA !== translate.cacheKey("de", "nl", "Hello world"));
+
+console.log("lib/wikidata");
+const candidateRows = [
+	{ item: { value: "http://www.wikidata.org/entity/Q1" }, date: { value: "1969-12-19T00:00:00Z" }, type: { value: "http://www.wikidata.org/entity/Q134556" }, sitelinks: { value: "7" } },
+	{ item: { value: "http://www.wikidata.org/entity/Q2" }, date: { value: "1950-01-01T00:00:00Z" }, type: { value: "http://www.wikidata.org/entity/Q482994" }, sitelinks: { value: "12" } },
+];
+const candidates = wikidata.candidatesFromBindings(candidateRows);
+ok("reads candidates (with sitelinks)", candidates.length === 2 && candidates[0].sitelinks === 7);
+ok("parses month and day from the ISO date", candidates[0].month === 12 && candidates[0].day === 19 && candidates[0].year === 1969);
+
+const enrichRows = [
+	{
+		item: { value: "http://www.wikidata.org/entity/Q1" },
+		itemLabel: { value: "Wild Ones" },
+		date: { value: "2011-12-19T00:00:00Z" },
+		prec: { value: "11" },
+		type: { value: "http://www.wikidata.org/entity/Q134556" },
+		typeLabel: { value: "single" },
+		artistLabel: { value: "Flo Rida" },
+		sitelinks: { value: "16" },
+		enTitle: { value: "https://en.wikipedia.org/wiki/Wild_Ones_(Flo_Rida_song)" },
+	},
+	{
+		item: { value: "http://www.wikidata.org/entity/Q3" },
+		itemLabel: { value: "Jaartal-only" },
+		date: { value: "1969-01-01T00:00:00Z" },
+		prec: { value: "9" },
+		type: { value: "http://www.wikidata.org/entity/Q482994" },
+	},
+];
+const enriched = wikidata.itemsFromBindings(enrichRows);
+ok("drops year-precision dates (1 January junk)", enriched.length === 1 && enriched[0].qid === "Q1");
+ok("keeps the day-precise release", enriched[0].month === 12 && enriched[0].day === 19 && enriched[0].year === 2011);
+ok(
+	"reads the artist, the type and the article",
+	enriched[0].artist === "Flo Rida" && enriched[0].releaseKind === "single" && enriched[0].enTitle === "Wild Ones (Flo Rida song)"
+);
+ok("strips a disambiguation suffix from the title", wikidata.displayTitle("Wild Ones (single)") === "Wild Ones");
+ok("treats a bare QID as no title", wikidata.displayTitle("Q12345") === null);
+ok(
+	"builds a Dutch sentence from labels",
+	wikidata.templateSentence({ releaseWord: "de single", displayTitle: "Wild Ones", artist: "Flo Rida" }) ===
+		"Flo Rida brengt de single 'Wild Ones' uit."
+);
+ok(
+	"prefers an article, then notability, then recency",
+	wikidata
+		.selectPerDay(
+			[
+				{ month: 12, day: 19, year: 1999, sitelinks: 30 },
+				{ month: 12, day: 19, year: 2011, sitelinks: 5, enTitle: "X" },
+				{ month: 12, day: 19, year: 2019, sitelinks: 9 },
+			],
+			{ perDay: 2 }
+		)
+		.map((item) => item.year)
+		.join() === "2011,1999"
+);
+ok("caps per day", wikidata.selectPerDay(Array.from({ length: 50 }, (_, i) => ({ month: 5, day: 3, year: 2000 + i, sitelinks: 5 })), { perDay: 4 }).length === 4);
+ok(
+	"takes the Dutch article first when choosing text",
+	wikidata.textCandidates({ nlTitle: "Wild Ones", enTitle: "Wild Ones (Flo Rida song)" })[0].lang === "nl"
+);
 
 console.log(`\n${checks} checks passed`);

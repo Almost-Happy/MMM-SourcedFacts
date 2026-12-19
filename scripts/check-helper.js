@@ -129,6 +129,28 @@ p = serveWith({ source: "hybrid", lang: "en", tone: "family", maxLength: 175, ba
 check("category filter is reported as ignored", p.stats.categoriesIgnored === true);
 check("facts are still served", p.facts.length > 0);
 
+console.log("music dataset merge");
+p = serveWith(Object.assign({}, base, { dateScope: "day", music: true }));
+if (p.stats.music > 0) {
+	check("music facts are merged in", p.stats.music > 100, p.stats.music);
+	check("stats names the music dataset", /sourced-music-nl\.json/.test(p.stats.musicDataset || ""), p.stats.musicDataset);
+	const music = p.facts.filter((f) => f.origin === "wikidata");
+	check("the batch mixes music facts in", music.length > 0, music.length);
+	check("music facts sit in this day", music.every((f) => f.month === 12 && f.day === 19));
+	check("music facts carry section muziek", music.every((f) => f.section === "muziek"));
+	check(
+		"muziek is an available category",
+		p.stats.availableCategories.some((c) => c.name === "muziek")
+	);
+	const onlyMusic = serveWith(Object.assign({}, base, { dateScope: "day", music: true, categories: ["muziek"] }));
+	check("categories: ['muziek'] turns the bar into music only", onlyMusic.facts.every((f) => f.section === "muziek"), onlyMusic.facts.length);
+	check("that music-only batch is not empty", onlyMusic.facts.length > 0);
+	const without = serveWith(Object.assign({}, base, { dateScope: "day", music: false }));
+	check("music: false leaves the music facts out", !without.facts.some((f) => f.origin === "wikidata"));
+} else {
+	console.log("  (geen muziekdataset — node scripts/harvest-music.js)");
+}
+
 console.log("deprecated todayOnly");
 p = serveWith(Object.assign({}, base, { dateScope: undefined, todayOnly: true }));
 check("todayOnly true behaves like dateScope day", p.stats.scope === "day");

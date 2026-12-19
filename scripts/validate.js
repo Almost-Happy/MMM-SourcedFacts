@@ -23,6 +23,8 @@ const urlIdx = args.indexOf("--check-urls");
 const urlSamples = urlIdx >= 0 ? Number(args[urlIdx + 1] || 10) : 0;
 const positional = args.filter((a, i) => !a.startsWith("--") && i !== urlIdx + 1);
 const lang = positional[0] || "en";
+const onlyMusic = args.includes("--only-music");
+const withMusic = onlyMusic || args.includes("--music");
 
 let problems = 0;
 const fail = (msg) => {
@@ -33,6 +35,7 @@ const fail = (msg) => {
 function checkDataset(data) {
   console.log(`Dataset: ${data.file}`);
   console.log(`  ${data.facts.length} facts, lang ${data.lang}`);
+  if (data.music) console.log(`  music facts merged in: ${data.music} (${data.musicFile ? data.musicFile.split("/").pop() : "-"})`);
 
   const seen = new Set();
   const months = new Set();
@@ -41,9 +44,17 @@ function checkDataset(data) {
   for (const fact of data.facts) {
     const short = String(fact.text || "").slice(0, 60);
     if (!fact.text || typeof fact.text !== "string") fail(`empty text`);
-    if (!fact.source || !/^https:\/\/[a-z.-]+\.(wikipedia|wikimedia)\.org\//.test(fact.source))
-      fail(`no wikipedia source: ${short}`);
+    if (!fact.source || !/^https:\/\/[a-z.-]+\.(wikipedia|wikimedia|wikidata)\.org\//.test(fact.source))
+      fail(`no source URL: ${short}`);
     if (typeof fact.year !== "number") fail(`no year: ${short}`);
+    if (fact.origin === "wikidata") {
+      // Music facts: day-tagged, category 'muziek', and a translated one must
+      // say where it was translated from.
+      if (fact.section !== "muziek") fail(`music fact without section muziek: ${short}`);
+      if (!fact.month || !fact.day) fail(`music fact without month/day: ${short}`);
+      if (/wiki-translated$/.test(fact.sourceKind || "") && !fact.translatedFrom)
+        fail(`translated fact without translatedFrom: ${short}`);
+    }
     if (fact.text) {
       const len = fact.text.length;
       lengths.push(len);
@@ -57,6 +68,15 @@ function checkDataset(data) {
   lengths.sort((a, b) => a - b);
   console.log(`  length min/median/max: ${lengths[0]} / ${lengths[Math.floor(lengths.length / 2)]} / ${lengths[lengths.length - 1]}`);
   console.log(`  months covered: ${months.size}/12`);
+
+  const music = data.facts.filter((f) => f.origin === "wikidata");
+  if (music.length) {
+    const kinds = music.reduce((acc, f) => {
+      acc[f.sourceKind] = (acc[f.sourceKind] || 0) + 1;
+      return acc;
+    }, {});
+    console.log(`  music facts: ${music.length}, herkomst: ${JSON.stringify(kinds)}`);
+  }
 
   const family = data.facts.filter((f) => tone.applyTone([f], { tone: "family" }).length === 1);
   console.log(
@@ -88,11 +108,14 @@ async function checkUrls(facts, count) {
 }
 
 (async () => {
-  const data = pool.loadCurated(lang);
-  if (!data.facts.length) {
+  const loaded = pool.loadCurated(lang, { music: withMusic });
+  if (!loaded.facts.length) {
     console.error(`No dataset found for '${lang}'. Run: node scripts/harvest.js ${lang}`);
     process.exit(2);
   }
+  const data = onlyMusic
+    ? Object.assign({}, loaded, { facts: loaded.facts.filter((fact) => fact.origin === "wikidata") })
+    : loaded;
   checkDataset(data);
   if (urlSamples > 0) await checkUrls(data.facts, urlSamples);
   console.log(problems === 0 ? "\nOK" : `\n${problems} problem(s)`);
