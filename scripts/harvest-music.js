@@ -45,6 +45,7 @@ function parseArgs(argv) {
 		lang: "nl",
 		sleepMs: 250,
 		writeEvery: 10,
+		budgetSeconds: 0,
 		force: false,
 	};
 	for (let i = 0; i < argv.length; i++) {
@@ -58,6 +59,7 @@ function parseArgs(argv) {
 		else if (arg === "--min-year") out.minYear = Number(next());
 		else if (arg === "--translator") out.translator = next();
 		else if (arg === "--write-every") out.writeEvery = Number(next());
+		else if (arg === "--budget-seconds") out.budgetSeconds = Number(next());
 		else if (arg === "--out") out.out = path.resolve(next());
 		else if (arg === "--lang") out.lang = next();
 		else if (arg === "--sleep") out.sleepMs = Number(next());
@@ -278,8 +280,12 @@ function writeOutput(state, options, monthsDone) {
 	console.log(`# al klaar: ${Object.keys(state.doneDays).length} dagen, ${Object.keys(state.facts).length} feiten in de staat`);
 
 	let sinceWrite = 0;
+	let budgetHit = false;
+	const startedAt = Date.now();
+	const budgetMs = options.budgetSeconds > 0 ? options.budgetSeconds * 1000 : 0;
 	const monthsDone = new Set(months.filter((month) => Object.keys(state.doneDays).some((key) => Number(key.slice(0, 2)) === month)));
 	for (const month of months) {
+		if (budgetHit) break;
 		let daysToDo = null;
 		if (options.days) daysToDo = options.days.filter(([m]) => m === month).map(([, d]) => d);
 		else daysToDo = Array.from({ length: 31 }, (_, i) => i + 1);
@@ -304,6 +310,13 @@ function writeOutput(state, options, monthsDone) {
 		console.log(`maand ${month}: ${all.length} kandidaten, ${daysToDo.length} dagen te doen`);
 
 		for (const day of daysToDo) {
+			// A time budget lets a cron job finish the harvest in chunks instead
+			// of depending on one long-lived process.
+			if (budgetMs && Date.now() - startedAt > budgetMs) {
+				budgetHit = true;
+				console.log(`  (tijdbudget van ${options.budgetSeconds}s bereikt — opnieuw starten gaat verder)`);
+				break;
+			}
 			const candidates = byDay.get(dayKey(month, day)) || [];
 			if (!candidates.length) {
 				state.doneDays[dayKey(month, day)] = { empty: true };
